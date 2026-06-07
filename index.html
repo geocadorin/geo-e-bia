@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>O Prólogo da Nossa Aventura</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C87A;
+    --gold-pale: #F5E8C0;
+    --rose: #C4706A;
+    --rose-light: #E8A09A;
+    --deep: #0A0A0F;
+    --ink: #12121A;
+    --parchment: #F9F3E8;
+    --muted: #8A8070;
+    --glow: rgba(201,168,76,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--deep);
+    color: var(--parchment);
+    font-family: 'Cormorant Garamond', serif;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ─── CURSOR PERSONALIZADO ─── */
+  body { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Ccircle cx='10' cy='10' r='4' fill='%23C9A84C' opacity='0.8'/%3E%3C/svg%3E") 10 10, auto; }
+
+  /* ─── ESTRELAS ─── */
+  #stars-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    z-index: 1;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(201,168,76,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .chapter-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 1s 0.3s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(2rem, 6vw, 4.5rem);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--gold-light);
+    text-shadow: 0 0 60px rgba(201,168,76,0.3);
+    opacity: 0;
+    animation: fadeUp 1.2s 0.6s forwards;
+    max-width: 800px;
+  }
+
+  .hero-subtitle {
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    font-style: italic;
+    color: var(--parchment);
+    opacity: 0.7;
+    margin-top: 1.5rem;
+    max-width: 560px;
+    line-height: 1.7;
+    opacity: 0;
+    animation: fadeUp 1.2s 0.9s forwards;
+  }
+
+  .hero-divider {
+    width: 120px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 2.5rem auto;
+    opacity: 0;
+    animation: fadeIn 1s 1.2s forwards;
+  }
+
+  .hero-date {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    opacity: 0;
+    animation: fadeUp 1s 1.4s forwards;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    opacity: 0;
+    animation: fadeIn 1s 2s forwards;
+  }
+
+  .scroll-hint span {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .scroll-arrow {
+    width: 20px;
+    height: 20px;
+    border-right: 1px solid var(--gold);
+    border-bottom: 1px solid var(--gold);
+    transform: rotate(45deg);
+    animation: bounce 2s infinite;
+  }
+
+  /* ─── SEÇÕES ─── */
+  section {
+    position: relative;
+    z-index: 1;
+    padding: 6rem 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.4em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .section-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(1.4rem, 3vw, 2.2rem);
+    font-weight: 400;
+    color: var(--gold-light);
+    margin-bottom: 2rem;
+  }
+
+  .section-text {
+    font-size: 1.2rem;
+    line-height: 1.9;
+    color: rgba(249,243,232,0.85);
+    font-weight: 300;
+  }
+
+  .section-text em {
+    color: var(--gold-light);
+    font-style: italic;
+  }
+
+  /* ─── SEPARADOR ─── */
+  .sep {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(201,168,76,0.2), transparent);
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .sep-diamond {
+    text-align: center;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+    padding: 0.5rem 0;
+  }
+
+  .sep-diamond::before,
+  .sep-diamond::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 40%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(201,168,76,0.25));
+  }
+
+  .sep-diamond::before { right: 55%; }
+  .sep-diamond::after { left: 55%; transform: scaleX(-1); }
+
+  .sep-diamond span {
+    color: var(--gold);
+    font-size: 0.7rem;
+  }
+
+  /* ─── CONTADOR ─── */
+  .counter-section {
+    text-align: center;
+    padding: 5rem 2rem;
+  }
+
+  .counter-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    max-width: 600px;
+    margin: 3rem auto 0;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .counter-box {
+    background: rgba(10,10,15,0.9);
+    padding: 2.5rem 1rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .counter-box::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(201,168,76,0.05), transparent 70%);
+  }
+
+  .counter-num {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    color: var(--gold-light);
+    display: block;
+    line-height: 1;
+    text-shadow: 0 0 30px rgba(201,168,76,0.25);
+  }
+
+  .counter-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.55rem;
+    letter-spacing: 0.3em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-top: 0.75rem;
+    display: block;
+  }
+
+  /* ─── QUESTS ─── */
+  .quest-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-top: 2.5rem;
+    position: relative;
+  }
+
+  .quest-list::before {
+    content: '';
+    position: absolute;
+    left: 18px;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(180deg, transparent, rgba(201,168,76,0.2) 10%, rgba(201,168,76,0.2) 90%, transparent);
+  }
+
+  .quest-item {
+    display: grid;
+    grid-template-columns: 40px 1fr auto;
+    align-items: start;
+    gap: 1.25rem;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid rgba(201,168,76,0.07);
+    position: relative;
+    transition: all 0.3s ease;
+  }
+
+  .quest-item:hover { background: rgba(201,168,76,0.02); padding-left: 8px; }
+  .quest-item:last-child { border-bottom: none; }
+
+  .quest-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    position: relative;
+    z-index: 1;
+    flex-shrink: 0;
+  }
+
+  .quest-icon.done {
+    background: rgba(201,168,76,0.15);
+    border: 1px solid var(--gold);
+    color: var(--gold);
+  }
+
+  .quest-icon.active {
+    background: rgba(196,112,106,0.15);
+    border: 1px solid var(--rose-light);
+    color: var(--rose-light);
+    box-shadow: 0 0 20px rgba(196,112,106,0.2);
+    animation: pulseRose 2s infinite;
+  }
+
+  .quest-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--parchment);
+    margin-bottom: 0.2rem;
+  }
+
+  .quest-desc {
+    font-size: 0.9rem;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  .quest-item.active .quest-name {
+    color: var(--gold-light);
+  }
+
+  .xp-badge {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    padding: 4px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .xp-done {
+    background: rgba(201,168,76,0.1);
+    color: var(--gold);
+    border: 1px solid rgba(201,168,76,0.3);
+  }
+
+  .xp-active {
+    background: rgba(196,112,106,0.1);
+    color: var(--rose-light);
+    border: 1px solid rgba(196,112,106,0.3);
+    animation: glowXP 2s infinite;
+  }
+
+  /* ─── CONQUISTAS ─── */
+  .achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 1rem;
+    margin-top: 2.5rem;
+  }
+
+  .achievement {
+    background: rgba(201,168,76,0.04);
+    border: 1px solid rgba(201,168,76,0.12);
+    border-radius: 8px;
+    padding: 1.25rem 1rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .achievement:hover {
+    border-color: rgba(201,168,76,0.3);
+    background: rgba(201,168,76,0.08);
+    transform: translateY(-2px);
+  }
+
+  .achievement.locked {
+    opacity: 0.35;
+    filter: grayscale(1);
+  }
+
+  .achievement.progress {
+    border-color: rgba(196,112,106,0.3);
+    background: rgba(196,112,106,0.05);
+    animation: borderPulse 3s infinite;
+  }
+
+  .ach-icon {
+    font-size: 1.8rem;
+    display: block;
+    margin-bottom: 0.6rem;
+  }
+
+  .ach-name {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    display: block;
+    line-height: 1.4;
+  }
+
+  .achievement.progress .ach-name {
+    color: var(--rose-light);
+  }
+
+  .ach-status {
+    font-size: 0.7rem;
+    color: var(--muted);
+    font-style: italic;
+    display: block;
+    margin-top: 4px;
+  }
+
+  /* ─── GALERIA ─── */
+  .gallery-section {
+    padding: 5rem 2rem;
+  }
+
+  .fragment {
+    max-width: 700px;
+    margin: 0 auto 4rem;
+    position: relative;
+  }
+
+  .fragment-frame {
+    width: 100%;
+    aspect-ratio: 4/3;
+    background: rgba(201,168,76,0.04);
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    transition: border-color 0.3s ease;
+  }
+
+  .fragment-frame:hover {
+    border-color: rgba(201,168,76,0.35);
+  }
+
+  .fragment-frame input[type="file"] {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+  }
+
+  .fragment-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+  }
+
+  .fragment-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    color: var(--muted);
+    pointer-events: none;
+  }
+
+  .placeholder-icon {
+    font-size: 2.5rem;
+    opacity: 0.5;
+  }
+
+  .placeholder-text {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .fragment-caption {
+    margin-top: 1.25rem;
+    padding-left: 1rem;
+    border-left: 2px solid rgba(201,168,76,0.3);
+  }
+
+  .fragment-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 0.4rem;
+  }
+
+  .fragment-text {
+    font-size: 1.05rem;
+    font-style: italic;
+    color: rgba(249,243,232,0.7);
+    line-height: 1.7;
+  }
+
+  /* ─── MENSAGEM FINAL ─── */
+  .finale {
+    text-align: center;
+    padding: 6rem 2rem 4rem;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  .finale-text {
+    font-size: clamp(1.1rem, 2vw, 1.35rem);
+    line-height: 2;
+    color: rgba(249,243,232,0.85);
+    margin-bottom: 3rem;
+    font-weight: 300;
+  }
+
+  .finale-text em {
+    color: var(--gold-light);
+    font-style: italic;
+  }
+
+  .unlock-text {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    margin-bottom: 3rem;
+  }
+
+  /* ─── PERGUNTA ─── */
+  .question-box {
+    background: rgba(196,112,106,0.05);
+    border: 1px solid rgba(196,112,106,0.2);
+    border-radius: 8px;
+    padding: 3rem 2.5rem;
+    margin: 3rem auto;
+    max-width: 600px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .question-box::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(196,112,106,0.08), transparent 60%);
+    pointer-events: none;
+  }
+
+  .question-text {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(1.2rem, 3vw, 1.8rem);
+    color: var(--rose-light);
+    margin-bottom: 2.5rem;
+    line-height: 1.5;
+    text-shadow: 0 0 40px rgba(196,112,106,0.3);
+  }
+
+  .answer-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-yes {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    padding: 1rem 2.5rem;
+    background: rgba(196,112,106,0.12);
+    border: 1px solid var(--rose-light);
+    color: var(--rose-light);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+  }
+
+  .btn-yes:hover {
+    background: rgba(196,112,106,0.25);
+    box-shadow: 0 0 30px rgba(196,112,106,0.2);
+    transform: scale(1.03);
+  }
+
+  .btn-no {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    padding: 1rem 2rem;
+    background: transparent;
+    border: 1px solid rgba(138,128,112,0.3);
+    color: var(--muted);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    position: relative;
+  }
+
+  /* ─── RESPOSTA SIM ─── */
+  .celebration {
+    display: none;
+    text-align: center;
+    padding: 3rem 2rem;
+    animation: fadeUp 1s forwards;
+  }
+
+  .celebration-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    color: var(--gold-light);
+    margin-bottom: 1.5rem;
+    text-shadow: 0 0 40px rgba(201,168,76,0.4);
+    animation: shimmer 3s infinite;
+  }
+
+  .celebration-text {
+    font-size: 1.2rem;
+    font-style: italic;
+    color: rgba(249,243,232,0.8);
+    max-width: 500px;
+    margin: 0 auto 2rem;
+    line-height: 1.9;
+  }
+
+  .new-achievement {
+    display: inline-block;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid var(--gold);
+    border-radius: 8px;
+    padding: 1rem 2rem;
+    margin-top: 1rem;
+    animation: bounceIn 0.6s 0.5s both;
+  }
+
+  .new-achievement span {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    text-align: center;
+    padding: 3rem 2rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  footer p {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    color: rgba(138,128,112,0.4);
+    text-transform: uppercase;
+  }
+
+  /* ─── ANIMAÇÕES ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: rotate(45deg) translateY(0); }
+    50% { transform: rotate(45deg) translateY(6px); }
+  }
+
+  @keyframes pulseRose {
+    0%, 100% { box-shadow: 0 0 0px rgba(196,112,106,0); }
+    50% { box-shadow: 0 0 20px rgba(196,112,106,0.35); }
+  }
+
+  @keyframes glowXP {
+    0%, 100% { opacity: 0.7; }
+    50% { opacity: 1; }
+  }
+
+  @keyframes borderPulse {
+    0%, 100% { border-color: rgba(196,112,106,0.2); }
+    50% { border-color: rgba(196,112,106,0.5); }
+  }
+
+  @keyframes shimmer {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.8; }
+  }
+
+  @keyframes bounceIn {
+    0% { transform: scale(0.7); opacity: 0; }
+    60% { transform: scale(1.08); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.6; }
+    50% { transform: translateY(-15px) rotate(5deg); opacity: 1; }
+  }
+
+  .particle {
+    position: fixed;
+    pointer-events: none;
+    z-index: 99;
+    font-size: 1.2rem;
+    animation: floatParticle 2.5s ease-out forwards;
+  }
+
+  @keyframes floatParticle {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-120px) scale(0.3); opacity: 0; }
+  }
+
+  /* ─── REVEAL ON SCROLL ─── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ─── RESPONSIVO ─── */
+  @media (max-width: 600px) {
+    .counter-grid { grid-template-columns: repeat(3, 1fr); }
+    .achievements-grid { grid-template-columns: repeat(2, 1fr); }
+    .quest-item { grid-template-columns: 36px 1fr; }
+    .xp-badge { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="stars-canvas"></canvas>
+
+<!-- ═══ HERO ═══ -->
+<div class="hero">
+  <span class="chapter-tag">Capítulo 01 · Prólogo</span>
+  <h1 class="hero-title">O Prólogo da Nossa Aventura</h1>
+  <div class="hero-divider"></div>
+  <p class="hero-subtitle">Dois meses. Alguns encontros. Várias conversas. E uma certeza crescendo devagar — do jeito que as melhores histórias começam.</p>
+  <span class="hero-date" id="hero-date">Loading...</span>
+
+  <div class="scroll-hint">
+    <span>Continuar lendo</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</div>
+
+<!-- ═══ COMO TUDO COMEÇOU ═══ -->
+<div class="sep-diamond"><span>✦</span></div>
+
+<section class="reveal">
+  <span class="section-label">Capítulo 01 — Origem</span>
+  <h2 class="section-title">Como Tudo Começou</h2>
+  <p class="section-text">
+    Nosso primeiro encontro foi no Outback. O plano era simples: um jantar, conversa leve, nada demais.<br><br>
+    O que aconteceu foi diferente. Em questão de horas, estávamos mergulhados em histórias de infância, memórias familiares, marcas que a vida deixa — o tipo de conversa que a maioria das pessoas evita no começo. A gente foi direto ao fundo.<br><br>
+    <em>Até hoje a gente brinca que aquele primeiro encontro pareceu mais uma sessão de psicanálise freudiana do que um jantar.</em> E sabe o que foi mais surpreendente? Que isso não assustou nenhum dos dois. Pelo contrário — foi exatamente essa autenticidade que criou algo real desde o início.<br><br>
+    Não precisamos de anos para ser genuínos um com o outro. Começamos assim.
+  </p>
+</section>
+
+<div class="sep"></div>
+
+<!-- ═══ CONTADOR ═══ -->
+<div class="counter-section reveal" style="z-index:1; position:relative;">
+  <span class="section-label">Sistema de Rastreamento</span>
+  <h2 class="section-title">Tempo desde que a aventura começou</h2>
+  <p class="section-text" style="max-width:500px; margin:0 auto; text-align:center; font-size:1rem;">
+    Cada dia que passa é mais um fragmento dessa história em construção.
+  </p>
+  <div class="counter-grid">
+    <div class="counter-box">
+      <span class="counter-num" id="cnt-days">0</span>
+      <span class="counter-label">Dias</span>
+    </div>
+    <div class="counter-box">
+      <span class="counter-num" id="cnt-hours">0</span>
+      <span class="counter-label">Horas</span>
+    </div>
+    <div class="counter-box">
+      <span class="counter-num" id="cnt-mins">0</span>
+      <span class="counter-label">Minutos</span>
+    </div>
+  </div>
+</div>
+
+<div class="sep-diamond"><span>✦</span></div>
+
+<!-- ═══ QUESTS ═══ -->
+<section class="reveal">
+  <span class="section-label">Capítulo 02 — Jornada</span>
+  <h2 class="section-title">Missões Concluídas</h2>
+  <p class="section-text" style="font-size:1rem; margin-bottom:0.5rem;">Cada encontro foi um marco. Cada memória, um ponto no mapa.</p>
+
+  <div class="quest-list">
+
+    <div class="quest-item">
+      <div class="quest-icon done">✓</div>
+      <div>
+        <p class="quest-name">O Jantar no Outback</p>
+        <p class="quest-desc">Uma sessão de psicanálise freudiana disfarçada de primeiro encontro. Falamos de mãe e tudo.</p>
+      </div>
+      <span class="xp-badge xp-done">+100 XP</span>
+    </div>
+
+    <div class="quest-item">
+      <div class="quest-icon done">✓</div>
+      <div>
+        <p class="quest-name">Parque Guanabara & Primeiro Beijo</p>
+        <p class="quest-desc">Você chegou nervosa. Ficamos na fila do Crazy Dance. O resto da história você já sabe.</p>
+      </div>
+      <span class="xp-badge xp-done">+250 XP</span>
+    </div>
+
+    <div class="quest-item">
+      <div class="quest-icon done">✓</div>
+      <div>
+        <p class="quest-name">Skyfall & Roda-Gigante</p>
+        <p class="quest-desc">Você encarou o Skyfall com coragem. Na roda-gigante, só nós dois e muitos beijos.</p>
+      </div>
+      <span class="xp-badge xp-done">+350 XP</span>
+    </div>
+
+    <div class="quest-item">
+      <div class="quest-icon done">✓</div>
+      <div>
+        <p class="quest-name">Casa Verona & A Igreja</p>
+        <p class="quest-desc">Panini, torta de brigadeiro dark — e depois a tia que percebeu o batom na minha boca. Clássico.</p>
+      </div>
+      <span class="xp-badge xp-done">+400 XP</span>
+    </div>
+
+    <div class="quest-item">
+      <div class="quest-icon done">✓</div>
+      <div>
+        <p class="quest-name">Cinema</p>
+        <p class="quest-desc">O Diabo Veste Prada 2 com os amigos dela. O filme foi bom, mas ficar abraçado com ela foi melhor.</p>
+      </div>
+      <span class="xp-badge xp-done">+400 XP</span>
+    </div>
+
+    <div class="quest-item">
+      <div class="quest-icon done">✓</div>
+      <div>
+        <p class="quest-name">Coco Bambu — e o Universo Falando</p>
+        <p class="quest-desc">Na calçada do Estação, dois meninos de bicicleta gritaram: "Que casalzinho mais lindo!" — e seguiram em frente. O universo sabe das coisas. Dentro do restaurante, ficou minha foto favorita dos dois juntos.</p>
+      </div>
+      <span class="xp-badge xp-done">+500 XP</span>
+    </div>
+
+    <div class="quest-item active">
+      <div class="quest-icon active">♥</div>
+      <div>
+        <p class="quest-name">Pedido Oficial de Namoro</p>
+        <p class="quest-desc">A próxima fase da aventura. Em andamento...</p>
+      </div>
+      <span class="xp-badge xp-active">XP Incalculável</span>
+    </div>
+
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ═══ CONQUISTAS ═══ -->
+<section class="reveal">
+  <span class="section-label">Capítulo 03 — Troféus</span>
+  <h2 class="section-title">Conquistas Desbloqueadas</h2>
+
+  <div class="achievements-grid">
+
+    <div class="achievement">
+      <span class="ach-icon">💋</span>
+      <span class="ach-name">Primeiro Beijo</span>
+      <span class="ach-status">Fila do Crazy Dance</span>
+    </div>
+
+    <div class="achievement">
+      <span class="ach-icon">🎢</span>
+      <span class="ach-name">Corajosa no Skyfall</span>
+      <span class="ach-status">Desbloqueado</span>
+    </div>
+
+    <div class="achievement">
+      <span class="ach-icon">😂</span>
+      <span class="ach-name">Piada Interna</span>
+      <span class="ach-status">O batom na Igreja</span>
+    </div>
+
+    <div class="achievement">
+      <span class="ach-icon">🧙</span>
+      <span class="ach-name">Fã de Tolkien</span>
+      <span class="ach-status">Terra-média lover</span>
+    </div>
+
+    <div class="achievement">
+      <span class="ach-icon">⚡</span>
+      <span class="ach-name">Fã de Harry Potter</span>
+      <span class="ach-status">Desbloqueado</span>
+    </div>
+
+    <div class="achievement">
+      <span class="ach-icon">🎮</span>
+      <span class="ach-name">Co-op Ativado</span>
+      <span class="ach-status">Gamers juntos</span>
+    </div>
+
+    <div class="achievement">
+      <span class="ach-icon">🥐</span>
+      <span class="ach-name">Panini & Brigadeiro</span>
+      <span class="ach-status">Casa Verona</span>
+    </div>
+
+    <div class="achievement">
+      <span class="ach-icon">📸</span>
+      <span class="ach-name">Foto Favorita</span>
+      <span class="ach-status">Coco Bambu</span>
+    </div>
+
+    <div class="achievement">
+      <span class="ach-icon">🫂</span>
+      <span class="ach-name">Cuidado Mútuo</span>
+      <span class="ach-status">Sempre dos dois lados</span>
+    </div>
+
+    <div class="achievement" style="border-color: rgba(201,168,76,0.4); background: rgba(201,168,76,0.07);">
+      <span class="ach-icon">🌌</span>
+      <span class="ach-name">O Universo Aprovou</span>
+      <span class="ach-status">Calçada do Estação</span>
+    </div>
+
+    <div class="achievement progress">
+      <span class="ach-icon">🌍</span>
+      <span class="ach-name">Próximas Aventuras</span>
+      <span class="ach-status">Em progresso...</span>
+    </div>
+
+  </div>
+</section>
+
+<div class="sep-diamond"><span>✦</span></div>
+
+<!-- ═══ GALERIA ═══ -->
+<div class="gallery-section">
+  <div style="text-align:center; margin-bottom:3.5rem;">
+    <span class="section-label" style="display:block; margin-bottom:0.5rem;">Capítulo 04 — Registros</span>
+    <h2 class="section-title">Fragmentos da Jornada</h2>
+    <p style="font-size:1rem; color:var(--muted); font-style:italic; max-width:500px; margin:0 auto; line-height:1.7;">
+      Não somos muito de foto — nossas memórias moram mais nas conversas, nas risadas e nos momentos vividos. Mas as poucas que temos carregam peso.
+    </p>
+  </div>
+
+  <div class="fragment reveal">
+    <div class="fragment-frame" id="frame-1" onclick="document.getElementById('upload-1').click()">
+      <img id="img-1" alt="Fragmento 1">
+      <input type="file" id="upload-1" accept="image/*" style="display:none" onchange="loadImage('upload-1','img-1','frame-1')">
+      <div class="fragment-placeholder" id="placeholder-1">
+        <div class="placeholder-icon">📸</div>
+        <div class="placeholder-text">Clique para adicionar foto</div>
+      </div>
+    </div>
+    <div class="fragment-caption">
+      <span class="fragment-num">Fragmento · 001 — Parque Guanabara</span>
+      <p class="fragment-text">O dia em que você chegou nervosa e foi embora diferente. O Crazy Dance, o Skyfall, a roda-gigante — e o beijo que mudou tudo.</p>
+    </div>
+  </div>
+
+  <div class="fragment reveal" style="text-align:right;">
+    <div class="fragment-frame" id="frame-2" onclick="document.getElementById('upload-2').click()">
+      <img id="img-2" alt="Fragmento 2">
+      <input type="file" id="upload-2" accept="image/*" style="display:none" onchange="loadImage('upload-2','img-2','frame-2')">
+      <div class="fragment-placeholder" id="placeholder-2">
+        <div class="placeholder-icon">📸</div>
+        <div class="placeholder-text">Clique para adicionar foto</div>
+      </div>
+    </div>
+    <div class="fragment-caption" style="border-left:none; border-right:2px solid rgba(201,168,76,0.3); padding-left:0; padding-right:1rem;">
+      <span class="fragment-num">Fragmento · 002 — Coco Bambu</span>
+      <p class="fragment-text">Aqui mora minha foto favorita de nós dois. Não sei explicar ao certo — mas essa imagem resume muito do que sinto.</p>
+    </div>
+  </div>
+
+  <div class="fragment reveal">
+    <div class="fragment-frame" id="frame-3" onclick="document.getElementById('upload-3').click()">
+      <img id="img-3" alt="Fragmento 3">
+      <input type="file" id="upload-3" accept="image/*" style="display:none" onchange="loadImage('upload-3','img-3','frame-3')">
+      <div class="fragment-placeholder" id="placeholder-3">
+        <div class="placeholder-icon">📸</div>
+        <div class="placeholder-text">Clique para adicionar foto</div>
+      </div>
+    </div>
+    <div class="fragment-caption">
+      <span class="fragment-num">Fragmento · 003 — Cinema</span>
+      <p class="fragment-text">O Diabo Veste Prada 2 foi divertido. Mas o melhor da sessão era poder te ver sorrir e ficar com você do meu lado.</p>
+    </div>
+  </div>
+
+  <div class="fragment reveal" style="text-align:right;">
+    <div class="fragment-frame" id="frame-4" onclick="document.getElementById('upload-4').click()">
+      <img id="img-4" alt="Fragmento 4">
+      <input type="file" id="upload-4" accept="image/*" style="display:none" onchange="loadImage('upload-4','img-4','frame-4')">
+      <div class="fragment-placeholder" id="placeholder-4">
+        <div class="placeholder-icon">📸</div>
+        <div class="placeholder-text">Clique para adicionar foto</div>
+      </div>
+    </div>
+    <div class="fragment-caption" style="border-left:none; border-right:2px solid rgba(201,168,76,0.3); padding-left:0; padding-right:1rem;">
+      <span class="fragment-num">Fragmento · 004 — Qualquer dia com você</span>
+      <p class="fragment-text">Não precisamos de muito para que um dia vire uma boa lembrança. Já aprendi isso com você.</p>
+    </div>
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<!-- ═══ MENSAGEM FINAL ═══ -->
+<div class="finale reveal">
+  <span class="section-label">Capítulo Final — Por Enquanto</span>
+  <h2 class="section-title" style="margin-bottom:2.5rem;">Então...</h2>
+
+  <p class="finale-text">
+    Em dois meses, você virou a pessoa com quem eu mais quero contar histórias bobas, a que eu quero cuidar quando as coisas pesam, e com quem até uma fila de brinquedo vira uma memória que eu não quero esquecer.<br><br>
+    A gente compartilha gostos que poucas pessoas entendem — o universo de Tolkien, a Terra-média, Harry Potter, os games, as conversas que vão fundo sem aviso. E divide também o jeito de se importar um com o outro de um jeito que parece tão natural.<br><br>
+    <em>O cuidado nunca vem de só um lado.</em> Quando eu preciso, você está. Quando você precisa, eu quero estar. Isso não é pouca coisa — é exatamente o tipo de coisa que faz tudo parecer leve e verdadeiro.<br><br>
+    Tenho a foto favorita que tirei com você. Tenho piadas internas que mais ninguém vai entender. Tenho a memória do batom na minha boca na Igreja — que foi constrangedor e perfeito ao mesmo tempo.<br><br>
+    E tenho a certeza de que o que a gente está construindo merece um nome oficial.
+  </p>
+
+  <p class="unlock-text">[ NOVA FASE DISPONÍVEL ]</p>
+
+  <div class="question-box" id="question-box">
+    <p class="question-text">❤️ Você aceita ser minha namorada?</p>
+    <div class="answer-buttons">
+      <button class="btn-yes" onclick="answerYes()">Sim, aceito</button>
+      <button class="btn-no" id="btn-no" onmouseover="moveNo()" onclick="moveNo()">Ainda não sei</button>
+    </div>
+  </div>
+
+  <div class="celebration" id="celebration">
+    <p class="celebration-title">✨ Nova Fase Desbloqueada ✨</p>
+    <p class="celebration-text">
+      A aventura agora tem um nome oficial.<br>
+      Tolkien dizia que nem todas aquelas que vagam estão perdidas —<br>
+      <em>e eu tenho certeza de que encontrei o caminho certo.</em>
+    </p>
+    <div class="new-achievement">
+      <span>🏆 Conquista: Namorada Oficial · Desbloqueado</span>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>Prólogo encerrado · O restante ainda está sendo escrito · ✦</p>
+</footer>
+
+<script>
+// ─── ESTRELAS ───
+(function(){
+  const canvas = document.getElementById('stars-canvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, stars = [];
+
+  function resize() {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+
+  function init() {
+    resize();
+    stars = [];
+    const count = Math.floor((W * H) / 4000);
+    for (let i = 0; i < count; i++) {
+      stars.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: Math.random() * 1.2 + 0.2,
+        a: Math.random(),
+        da: (Math.random() - 0.5) * 0.005,
+        twinkleSpeed: 0.002 + Math.random() * 0.008
+      });
+    }
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    for (const s of stars) {
+      s.a += s.da;
+      if (s.a <= 0 || s.a >= 1) s.da *= -1;
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(201,168,76,${s.a * 0.5})`;
+      ctx.fill();
+    }
+    requestAnimationFrame(draw);
+  }
+
+  window.addEventListener('resize', init);
+  init();
+  draw();
+})();
+
+// ─── DATA HERO ───
+const now = new Date();
+const months = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+document.getElementById('hero-date').textContent = `${now.getDate()} de ${months[now.getMonth()]} de ${now.getFullYear()}`;
+
+// ─── CONTADOR ───
+// Defina aqui a data do primeiro encontro (AAAA, MM-1, DD, HH, MM)
+const startDate = new Date(2026, 3, 6, 12, 0, 0); // 6 de Abril de 2026 — ajuste conforme necessário
+
+function updateCounter() {
+  const diff = Date.now() - startDate.getTime();
+  if (diff < 0) return;
+  const days = Math.floor(diff / 86400000);
+  const hours = Math.floor((diff % 86400000) / 3600000);
+  const mins = Math.floor((diff % 3600000) / 60000);
+  document.getElementById('cnt-days').textContent = days;
+  document.getElementById('cnt-hours').textContent = hours;
+  document.getElementById('cnt-mins').textContent = mins;
+}
+
+updateCounter();
+setInterval(updateCounter, 10000);
+
+// ─── SCROLL REVEAL ───
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ─── BOTÃO "AINDA NÃO SEI" ───
+let noClicks = 0;
+function moveNo() {
+  noClicks++;
+  const btn = document.getElementById('btn-no');
+  const box = document.getElementById('question-box');
+  const rect = box.getBoundingClientRect();
+  const bRect = btn.getBoundingClientRect();
+
+  const maxX = rect.width - bRect.width - 20;
+  const maxY = rect.height - bRect.height - 20;
+
+  const x = Math.random() * maxX - maxX / 2;
+  const y = Math.random() * maxY - maxY / 2;
+
+  btn.style.transform = `translate(${x}px, ${y}px)`;
+  btn.style.transition = 'transform 0.3s ease';
+
+  const msgs = ['Hmm...', 'Pense bem', 'Tem certeza?', 'Olha de novo', '...'];
+  btn.textContent = msgs[Math.min(noClicks - 1, msgs.length - 1)];
+}
+
+// ─── RESPOSTA SIM ───
+function answerYes() {
+  document.getElementById('question-box').style.display = 'none';
+  const cel = document.getElementById('celebration');
+  cel.style.display = 'block';
+
+  // Partículas
+  const emojis = ['✨','🌟','💛','🌙','♥','🗺️','⭐'];
+  for (let i = 0; i < 22; i++) {
+    setTimeout(() => {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      p.style.left = (20 + Math.random() * 60) + 'vw';
+      p.style.top = (30 + Math.random() * 40) + 'vh';
+      p.style.animationDelay = (Math.random() * 0.5) + 's';
+      document.body.appendChild(p);
+      setTimeout(() => p.remove(), 3000);
+    }, i * 120);
+  }
+
+  cel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+// ─── UPLOAD DE FOTOS ───
+function loadImage(inputId, imgId, frameId) {
+  const input = document.getElementById(inputId);
+  const img = document.getElementById(imgId);
+  const frame = document.getElementById(frameId);
+  const placeholderId = 'placeholder' + inputId.replace('upload', '');
+
+  if (input.files && input.files[0]) {
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      img.src = e.target.result;
+      img.style.display = 'block';
+      const ph = frame.querySelector('.fragment-placeholder');
+      if (ph) ph.style.display = 'none';
+    };
+    reader.readAsDataURL(input.files[0]);
+  }
+}
+</script>
+</body>
+</html>
