@@ -440,26 +440,22 @@
     justify-content: center;
     overflow: hidden;
     position: relative;
-    cursor: pointer;
     transition: border-color 0.3s ease;
   }
 
-  .fragment-frame:hover { border-color: rgba(201,168,76,0.35); }
-
-  .fragment-frame input[type="file"] {
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-    cursor: pointer;
-    width: 100%;
-    height: 100%;
+  .fragment-frame.vertical {
+    aspect-ratio: 4/5;
+    max-width: 420px;
+    display: inline-flex;
   }
+
+  .fragment-frame:hover { border-color: rgba(201,168,76,0.35); }
 
   .fragment-frame img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    display: none;
+    display: block;
   }
 
   .fragment-placeholder {
@@ -896,9 +892,58 @@
     .sky-legend { display: none; }
     .sky-controls { bottom: 0.75rem; right: 0.75rem; }
   }
+
+  /* ─── CONTROLE DE ÁUDIO ─── */
+  .sound-control {
+    position: fixed;
+    top: 1.5rem;
+    right: 1.5rem;
+    z-index: 100;
+    background: rgba(10,10,15,0.7);
+    border: 1px solid rgba(201,168,76,0.3);
+    color: var(--gold);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    transition: all 0.3s ease;
+    font-size: 1.2rem;
+  }
+  .sound-control:hover {
+    background: rgba(201,168,76,0.15);
+    border-color: rgba(201,168,76,0.6);
+    transform: scale(1.05);
+  }
+  .sound-control.playing {
+    color: var(--gold-light);
+    box-shadow: 0 0 15px rgba(201,168,76,0.2);
+  }
+  @media (max-width: 600px) {
+    .sound-control {
+      top: 1rem;
+      right: 1rem;
+      width: 38px;
+      height: 38px;
+      font-size: 1rem;
+    }
+  }
 </style>
 </head>
 <body>
+
+<!-- ═══ ÁUDIO ═══ -->
+<audio id="bg-music" loop autoplay preload="auto">
+  <source src="assets/sounds/harry_potter_theme.mp3" type="audio/mpeg">
+</audio>
+
+<button class="sound-control" id="sound-btn" aria-label="Ligar/Desligar Música" title="Música Tema">
+  🔇
+</button>
 
 <canvas id="stars-canvas"></canvas>
 
@@ -1179,13 +1224,8 @@
   </div>
 
   <div class="fragment reveal">
-    <div class="fragment-frame" id="frame-1" onclick="document.getElementById('upload-1').click()">
-      <img id="img-1" alt="Fragmento 1">
-      <input type="file" id="upload-1" accept="image/*" style="display:none" onchange="loadImage('upload-1','img-1','frame-1')">
-      <div class="fragment-placeholder" id="placeholder-1">
-        <div class="placeholder-icon">📸</div>
-        <div class="placeholder-text">Clique para adicionar foto</div>
-      </div>
+    <div class="fragment-frame">
+      <img src="assets/images/guanabara_oficial.png" alt="Parque Guanabara">
     </div>
     <div class="fragment-caption">
       <span class="fragment-num">Fragmento · 001 — Parque Guanabara</span>
@@ -1194,13 +1234,8 @@
   </div>
 
   <div class="fragment reveal" style="text-align:right;">
-    <div class="fragment-frame" id="frame-2" onclick="document.getElementById('upload-2').click()">
-      <img id="img-2" alt="Fragmento 2">
-      <input type="file" id="upload-2" accept="image/*" style="display:none" onchange="loadImage('upload-2','img-2','frame-2')">
-      <div class="fragment-placeholder" id="placeholder-2">
-        <div class="placeholder-icon">📸</div>
-        <div class="placeholder-text">Clique para adicionar foto</div>
-      </div>
+    <div class="fragment-frame vertical">
+      <img src="assets/images/foto-favorita.jpeg" alt="Coco Bambu - Foto Favorita">
     </div>
     <div class="fragment-caption" style="border-left:none; border-right:2px solid rgba(201,168,76,0.3); padding-left:0; padding-right:1rem;">
       <span class="fragment-num">Fragmento · 002 — Coco Bambu</span>
@@ -1209,13 +1244,8 @@
   </div>
 
   <div class="fragment reveal">
-    <div class="fragment-frame" id="frame-3" onclick="document.getElementById('upload-3').click()">
-      <img id="img-3" alt="Fragmento 3">
-      <input type="file" id="upload-3" accept="image/*" style="display:none" onchange="loadImage('upload-3','img-3','frame-3')">
-      <div class="fragment-placeholder" id="placeholder-3">
-        <div class="placeholder-icon">📸</div>
-        <div class="placeholder-text">Clique para adicionar foto</div>
-      </div>
+    <div class="fragment-frame vertical">
+      <img src="assets/images/cinema.jpeg" alt="Cinema">
     </div>
     <div class="fragment-caption">
       <span class="fragment-num">Fragmento · 003 — Cinema</span>
@@ -1224,13 +1254,8 @@
   </div>
 
   <div class="fragment reveal" style="text-align:right;">
-    <div class="fragment-frame" id="frame-4" onclick="document.getElementById('upload-4').click()">
-      <img id="img-4" alt="Fragmento 4">
-      <input type="file" id="upload-4" accept="image/*" style="display:none" onchange="loadImage('upload-4','img-4','frame-4')">
-      <div class="fragment-placeholder" id="placeholder-4">
-        <div class="placeholder-icon">📸</div>
-        <div class="placeholder-text">Clique para adicionar foto</div>
-      </div>
+    <div class="fragment-frame vertical">
+      <img src="assets/images/dia-aleatorio.jpeg" alt="Qualquer dia com você">
     </div>
     <div class="fragment-caption" style="border-left:none; border-right:2px solid rgba(201,168,76,0.3); padding-left:0; padding-right:1rem;">
       <span class="fragment-num">Fragmento · 004 — Qualquer dia com você</span>
@@ -1239,13 +1264,8 @@
   </div>
 
   <div class="fragment reveal">
-    <div class="fragment-frame" id="frame-5" onclick="document.getElementById('upload-5').click()">
-      <img id="img-5" alt="Fragmento 5">
-      <input type="file" id="upload-5" accept="image/*" style="display:none" onchange="loadImage('upload-5','img-5','frame-5')">
-      <div class="fragment-placeholder" id="placeholder-5">
-        <div class="placeholder-icon">📸</div>
-        <div class="placeholder-text">Clique para adicionar foto</div>
-      </div>
+    <div class="fragment-frame vertical">
+      <img src="assets/images/flores.jpeg" alt="O Primeiro Buquê">
     </div>
     <div class="fragment-caption">
       <span class="fragment-num">Fragmento · 005 — O Primeiro Buquê</span>
@@ -2192,6 +2212,58 @@ function loadImage(inputId, imgId, frameId) {
 
   canvas.addEventListener('mouseleave', () => { tooltip.style.display = 'none'; });
 
+})();
+
+/* ═══════════════════════════════════════════════════════
+   CONTROLE DE ÁUDIO (HARRY POTTER)
+═══════════════════════════════════════════════════════ */
+(function() {
+  const bgMusic = document.getElementById('bg-music');
+  const soundBtn = document.getElementById('sound-btn');
+  let userInteracted = false;
+
+  const updateIcon = () => {
+    if (bgMusic.paused) {
+      soundBtn.textContent = '🔇';
+      soundBtn.classList.remove('playing');
+    } else {
+      soundBtn.textContent = '🔊';
+      soundBtn.classList.add('playing');
+    }
+  };
+
+  const tryPlay = () => {
+    if (!userInteracted && bgMusic.paused) {
+      bgMusic.play().then(updateIcon).catch(() => {
+        // Ignora erro se o navegador bloquear autoplay
+      });
+    }
+    document.removeEventListener('click', tryPlay);
+    document.removeEventListener('touchstart', tryPlay);
+    document.removeEventListener('scroll', tryPlay);
+  };
+
+  // Tenta tocar na primeira interação do usuário na página
+  document.addEventListener('click', tryPlay, { once: true });
+  document.addEventListener('touchstart', tryPlay, { once: true });
+  document.addEventListener('scroll', tryPlay, { once: true });
+
+  // Tenta tocar assim que carrega (a maioria dos navegadores bloqueia até ter interação)
+  window.addEventListener('load', () => {
+    bgMusic.play().then(updateIcon).catch(updateIcon);
+  });
+
+  // Controle manual
+  soundBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    userInteracted = true;
+    if (bgMusic.paused) {
+      bgMusic.play().then(updateIcon);
+    } else {
+      bgMusic.pause();
+      updateIcon();
+    }
+  });
 })();
 </script>
 </body>
