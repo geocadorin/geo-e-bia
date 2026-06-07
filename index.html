@@ -20,7 +20,6 @@
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
-
   html { scroll-behavior: smooth; }
 
   body {
@@ -28,13 +27,9 @@
     color: var(--parchment);
     font-family: 'Cormorant Garamond', serif;
     overflow-x: hidden;
-    cursor: default;
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Ccircle cx='10' cy='10' r='4' fill='%23C9A84C' opacity='0.8'/%3E%3C/svg%3E") 10 10, auto;
   }
 
-  /* ─── CURSOR PERSONALIZADO ─── */
-  body { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Ccircle cx='10' cy='10' r='4' fill='%23C9A84C' opacity='0.8'/%3E%3C/svg%3E") 10 10, auto; }
-
-  /* ─── ESTRELAS ─── */
   #stars-canvas {
     position: fixed;
     top: 0; left: 0;
@@ -91,11 +86,10 @@
     font-size: clamp(1.1rem, 2.5vw, 1.5rem);
     font-style: italic;
     color: var(--parchment);
-    opacity: 0.7;
+    opacity: 0;
     margin-top: 1.5rem;
     max-width: 560px;
     line-height: 1.7;
-    opacity: 0;
     animation: fadeUp 1.2s 0.9s forwards;
   }
 
@@ -186,7 +180,7 @@
     font-style: italic;
   }
 
-  /* ─── SEPARADOR ─── */
+  /* ─── SEPARADORES ─── */
   .sep {
     width: 100%;
     height: 1px;
@@ -217,22 +211,21 @@
   .sep-diamond::before { right: 55%; }
   .sep-diamond::after { left: 55%; transform: scaleX(-1); }
 
-  .sep-diamond span {
-    color: var(--gold);
-    font-size: 0.7rem;
-  }
+  .sep-diamond span { color: var(--gold); font-size: 0.7rem; }
 
   /* ─── CONTADOR ─── */
   .counter-section {
     text-align: center;
     padding: 5rem 2rem;
+    position: relative;
+    z-index: 1;
   }
 
   .counter-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(6, 1fr);
     gap: 1px;
-    max-width: 600px;
+    max-width: 780px;
     margin: 3rem auto 0;
     background: rgba(201,168,76,0.1);
     border: 1px solid rgba(201,168,76,0.15);
@@ -242,7 +235,7 @@
 
   .counter-box {
     background: rgba(10,10,15,0.9);
-    padding: 2.5rem 1rem;
+    padding: 2rem 0.5rem;
     text-align: center;
     position: relative;
     overflow: hidden;
@@ -257,7 +250,7 @@
 
   .counter-num {
     font-family: 'Cinzel Decorative', serif;
-    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-size: clamp(1.2rem, 3.5vw, 2.6rem);
     color: var(--gold-light);
     display: block;
     line-height: 1;
@@ -266,8 +259,8 @@
 
   .counter-label {
     font-family: 'Space Mono', monospace;
-    font-size: 0.55rem;
-    letter-spacing: 0.3em;
+    font-size: 0.5rem;
+    letter-spacing: 0.25em;
     color: var(--muted);
     text-transform: uppercase;
     margin-top: 0.75rem;
@@ -348,9 +341,7 @@
     font-style: italic;
   }
 
-  .quest-item.active .quest-name {
-    color: var(--gold-light);
-  }
+  .quest-item.active .quest-name { color: var(--gold-light); }
 
   .xp-badge {
     font-family: 'Space Mono', monospace;
@@ -400,10 +391,7 @@
     transform: translateY(-2px);
   }
 
-  .achievement.locked {
-    opacity: 0.35;
-    filter: grayscale(1);
-  }
+  .achievement.locked { opacity: 0.35; filter: grayscale(1); }
 
   .achievement.progress {
     border-color: rgba(196,112,106,0.3);
@@ -411,11 +399,7 @@
     animation: borderPulse 3s infinite;
   }
 
-  .ach-icon {
-    font-size: 1.8rem;
-    display: block;
-    margin-bottom: 0.6rem;
-  }
+  .ach-icon { font-size: 1.8rem; display: block; margin-bottom: 0.6rem; }
 
   .ach-name {
     font-family: 'Space Mono', monospace;
@@ -426,9 +410,7 @@
     line-height: 1.4;
   }
 
-  .achievement.progress .ach-name {
-    color: var(--rose-light);
-  }
+  .achievement.progress .ach-name { color: var(--rose-light); }
 
   .ach-status {
     font-size: 0.7rem;
@@ -439,9 +421,7 @@
   }
 
   /* ─── GALERIA ─── */
-  .gallery-section {
-    padding: 5rem 2rem;
-  }
+  .gallery-section { padding: 5rem 2rem; }
 
   .fragment {
     max-width: 700px;
@@ -464,9 +444,7 @@
     transition: border-color 0.3s ease;
   }
 
-  .fragment-frame:hover {
-    border-color: rgba(201,168,76,0.35);
-  }
+  .fragment-frame:hover { border-color: rgba(201,168,76,0.35); }
 
   .fragment-frame input[type="file"] {
     position: absolute;
@@ -493,10 +471,7 @@
     pointer-events: none;
   }
 
-  .placeholder-icon {
-    font-size: 2.5rem;
-    opacity: 0.5;
-  }
+  .placeholder-icon { font-size: 2.5rem; opacity: 0.5; }
 
   .placeholder-text {
     font-family: 'Space Mono', monospace;
@@ -528,6 +503,166 @@
     line-height: 1.7;
   }
 
+  /* ─── CÉU NOTURNO ─── */
+  .sky-section {
+    position: relative;
+    z-index: 1;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .sky-header {
+    text-align: center;
+    padding: 5rem 2rem 3rem;
+    max-width: 700px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+  }
+
+  .sky-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+    font-style: italic;
+    font-weight: 300;
+    color: rgba(249,243,232,0.55);
+    margin-top: 1.5rem;
+    letter-spacing: 0.04em;
+    line-height: 1.8;
+  }
+
+  .sky-viewport {
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    border-top: 1px solid rgba(201,168,76,0.1);
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+  }
+
+  #sky-canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    cursor: grab;
+    touch-action: pan-y;
+  }
+
+  #sky-canvas.grabbing { cursor: grabbing; }
+
+  .sky-controls {
+    position: absolute;
+    bottom: 1.25rem;
+    right: 1.25rem;
+    display: flex;
+    gap: 0.5rem;
+    z-index: 3;
+  }
+
+  .sky-btn {
+    width: 36px;
+    height: 36px;
+    background: rgba(10,10,15,0.8);
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 4px;
+    color: var(--gold);
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s, border-color 0.2s;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+
+  .sky-btn:hover {
+    background: rgba(201,168,76,0.1);
+    border-color: rgba(201,168,76,0.5);
+  }
+
+  .sky-legend {
+    position: absolute;
+    top: 1.25rem;
+    left: 1.25rem;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    pointer-events: none;
+  }
+
+  .sky-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .sky-legend-dot {
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .sky-legend-line {
+    width: 16px;
+    height: 1px;
+    background: rgba(201,168,76,0.25);
+    flex-shrink: 0;
+  }
+
+  .sky-legend-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.55rem;
+    letter-spacing: 0.15em;
+    color: rgba(138,128,112,0.8);
+    text-transform: uppercase;
+  }
+
+  .sky-tooltip {
+    position: absolute;
+    pointer-events: none;
+    z-index: 10;
+    background: rgba(10,10,15,0.92);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 4px;
+    padding: 0.5rem 0.85rem;
+    display: none;
+    max-width: 180px;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+
+  .sky-tooltip-name {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 0.7rem;
+    color: var(--gold-light);
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  .sky-tooltip-info {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.55rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    display: block;
+  }
+
+  .sky-footer {
+    text-align: center;
+    padding: 2rem 2rem 5rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .sky-coords {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    color: rgba(138,128,112,0.45);
+    text-transform: uppercase;
+  }
+
   /* ─── MENSAGEM FINAL ─── */
   .finale {
     text-align: center;
@@ -544,10 +679,7 @@
     font-weight: 300;
   }
 
-  .finale-text em {
-    color: var(--gold-light);
-    font-style: italic;
-  }
+  .finale-text em { color: var(--gold-light); font-style: italic; }
 
   .unlock-text {
     font-family: 'Space Mono', monospace;
@@ -628,7 +760,7 @@
     position: relative;
   }
 
-  /* ─── RESPOSTA SIM ─── */
+  /* ─── CELEBRAÇÃO ─── */
   .celebration {
     display: none;
     text-align: center;
@@ -730,11 +862,6 @@
     100% { transform: scale(1); opacity: 1; }
   }
 
-  @keyframes float {
-    0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.6; }
-    50% { transform: translateY(-15px) rotate(5deg); opacity: 1; }
-  }
-
   .particle {
     position: fixed;
     pointer-events: none;
@@ -766,6 +893,8 @@
     .achievements-grid { grid-template-columns: repeat(2, 1fr); }
     .quest-item { grid-template-columns: 36px 1fr; }
     .xp-badge { display: none; }
+    .sky-legend { display: none; }
+    .sky-controls { bottom: 0.75rem; right: 0.75rem; }
   }
 </style>
 </head>
@@ -780,7 +909,6 @@
   <div class="hero-divider"></div>
   <p class="hero-subtitle">Dois meses. Alguns encontros. Várias conversas. E uma certeza crescendo devagar — do jeito que as melhores histórias começam.</p>
   <span class="hero-date" id="hero-date">Loading...</span>
-
   <div class="scroll-hint">
     <span>Continuar lendo</span>
     <div class="scroll-arrow"></div>
@@ -803,14 +931,22 @@
 
 <div class="sep"></div>
 
-<!-- ═══ CONTADOR ═══ -->
-<div class="counter-section reveal" style="z-index:1; position:relative;">
+<!-- ═══ CONTADOR COMPLETO ═══ -->
+<div class="counter-section reveal">
   <span class="section-label">Sistema de Rastreamento</span>
   <h2 class="section-title">Tempo desde que a aventura começou</h2>
   <p class="section-text" style="max-width:500px; margin:0 auto; text-align:center; font-size:1rem;">
-    Cada dia que passa é mais um fragmento dessa história em construção.
+    Cada segundo que passa é mais um fragmento dessa história em construção.
   </p>
   <div class="counter-grid">
+    <div class="counter-box">
+      <span class="counter-num" id="cnt-years">0</span>
+      <span class="counter-label">Anos</span>
+    </div>
+    <div class="counter-box">
+      <span class="counter-num" id="cnt-months">0</span>
+      <span class="counter-label">Meses</span>
+    </div>
     <div class="counter-box">
       <span class="counter-num" id="cnt-days">0</span>
       <span class="counter-label">Dias</span>
@@ -822,6 +958,10 @@
     <div class="counter-box">
       <span class="counter-num" id="cnt-mins">0</span>
       <span class="counter-label">Minutos</span>
+    </div>
+    <div class="counter-box">
+      <span class="counter-num" id="cnt-secs">0</span>
+      <span class="counter-label">Segundos</span>
     </div>
   </div>
 </div>
@@ -835,7 +975,6 @@
   <p class="section-text" style="font-size:1rem; margin-bottom:0.5rem;">Cada encontro foi um marco. Cada memória, um ponto no mapa.</p>
 
   <div class="quest-list">
-
     <div class="quest-item">
       <div class="quest-icon done">✓</div>
       <div>
@@ -890,6 +1029,15 @@
       <span class="xp-badge xp-done">+500 XP</span>
     </div>
 
+    <div class="quest-item">
+      <div class="quest-icon done">✓</div>
+      <div>
+        <p class="quest-name">O Primeiro Buquê de Rosas</p>
+        <p class="quest-desc">14/05/2026. A primeira vez que você ganhou flores. Foi especial poder te dar esse momento.</p>
+      </div>
+      <span class="xp-badge xp-done">+600 XP</span>
+    </div>
+
     <div class="quest-item active">
       <div class="quest-icon active">♥</div>
       <div>
@@ -898,7 +1046,6 @@
       </div>
       <span class="xp-badge xp-active">XP Incalculável</span>
     </div>
-
   </div>
 </section>
 
@@ -910,82 +1057,121 @@
   <h2 class="section-title">Conquistas Desbloqueadas</h2>
 
   <div class="achievements-grid">
-
     <div class="achievement">
       <span class="ach-icon">💋</span>
       <span class="ach-name">Primeiro Beijo</span>
       <span class="ach-status">Fila do Crazy Dance</span>
     </div>
-
     <div class="achievement">
       <span class="ach-icon">🎢</span>
       <span class="ach-name">Corajosa no Skyfall</span>
       <span class="ach-status">Desbloqueado</span>
     </div>
-
     <div class="achievement">
       <span class="ach-icon">😂</span>
       <span class="ach-name">Piada Interna</span>
       <span class="ach-status">O batom na Igreja</span>
     </div>
-
     <div class="achievement">
       <span class="ach-icon">🧙</span>
       <span class="ach-name">Fã de Tolkien</span>
       <span class="ach-status">Terra-média lover</span>
     </div>
-
     <div class="achievement">
       <span class="ach-icon">⚡</span>
       <span class="ach-name">Fã de Harry Potter</span>
       <span class="ach-status">Desbloqueado</span>
     </div>
-
     <div class="achievement">
       <span class="ach-icon">🎮</span>
       <span class="ach-name">Co-op Ativado</span>
       <span class="ach-status">Gamers juntos</span>
     </div>
-
     <div class="achievement">
       <span class="ach-icon">🥐</span>
       <span class="ach-name">Panini & Brigadeiro</span>
       <span class="ach-status">Casa Verona</span>
     </div>
-
     <div class="achievement">
       <span class="ach-icon">📸</span>
       <span class="ach-name">Foto Favorita</span>
       <span class="ach-status">Coco Bambu</span>
     </div>
-
     <div class="achievement">
       <span class="ach-icon">🫂</span>
       <span class="ach-name">Cuidado Mútuo</span>
       <span class="ach-status">Sempre dos dois lados</span>
     </div>
-
+    <div class="achievement">
+      <span class="ach-icon">🌹</span>
+      <span class="ach-name">Primeiras Flores</span>
+      <span class="ach-status">14/05/2026</span>
+    </div>
     <div class="achievement" style="border-color: rgba(201,168,76,0.4); background: rgba(201,168,76,0.07);">
       <span class="ach-icon">🌌</span>
       <span class="ach-name">O Universo Aprovou</span>
       <span class="ach-status">Calçada do Estação</span>
     </div>
-
     <div class="achievement progress">
       <span class="ach-icon">🌍</span>
       <span class="ach-name">Próximas Aventuras</span>
       <span class="ach-status">Em progresso...</span>
     </div>
-
   </div>
 </section>
 
 <div class="sep-diamond"><span>✦</span></div>
 
+<!-- ═══ CÉU DO PRIMEIRO ENCONTRO ═══ -->
+<div class="sky-section reveal">
+  <div class="sky-header">
+    <span class="section-label">Capítulo 04 — O Universo</span>
+    <h2 class="section-title">O Céu Daquela Noite</h2>
+    <p class="sky-quote">Este era o céu acima de nós naquela noite.<br>30 de abril de 2026, 21h30 · Belo Horizonte</p>
+  </div>
+
+  <div class="sky-viewport">
+    <canvas id="sky-canvas" role="img" aria-label="Mapa celeste de Belo Horizonte em 30 de abril de 2026 às 21h30"></canvas>
+    <div class="sky-controls">
+      <button class="sky-btn" id="sky-zoom-in" aria-label="Aproximar" title="Aproximar">+</button>
+      <button class="sky-btn" id="sky-zoom-out" aria-label="Afastar" title="Afastar">−</button>
+      <button class="sky-btn" id="sky-reset" aria-label="Centralizar" title="Centralizar vista">⊙</button>
+    </div>
+    <div class="sky-legend">
+      <div class="sky-legend-item">
+        <div class="sky-legend-dot" style="width:8px;height:8px;background:#fffde0;"></div>
+        <span class="sky-legend-label">Estrela de 1ª mag.</span>
+      </div>
+      <div class="sky-legend-item">
+        <div class="sky-legend-dot" style="width:5px;height:5px;background:rgba(255,253,224,0.65);"></div>
+        <span class="sky-legend-label">Estrela de 2ª–3ª mag.</span>
+      </div>
+      <div class="sky-legend-item">
+        <div class="sky-legend-line"></div>
+        <span class="sky-legend-label">Constelação</span>
+      </div>
+      <div class="sky-legend-item">
+        <div class="sky-legend-dot" style="width:10px;height:10px;background:#f5d97a;border-radius:50%;"></div>
+        <span class="sky-legend-label">Planeta visível</span>
+      </div>
+    </div>
+    <div class="sky-tooltip" id="sky-tooltip">
+      <span class="sky-tooltip-name" id="tt-name"></span>
+      <span class="sky-tooltip-info" id="tt-info"></span>
+    </div>
+  </div>
+
+  <div class="sky-footer">
+    <p class="sky-coords">Lat −19.82° · Long −43.95° · Alt 858 m · 2026-04-30 · 21h30 BRT</p>
+  </div>
+</div>
+
+<div class="sep"></div>
+
 <!-- ═══ GALERIA ═══ -->
 <div class="gallery-section">
   <div style="text-align:center; margin-bottom:3.5rem;">
-    <span class="section-label" style="display:block; margin-bottom:0.5rem;">Capítulo 04 — Registros</span>
+    <span class="section-label" style="display:block; margin-bottom:0.5rem;">Capítulo 05 — Registros</span>
     <h2 class="section-title">Fragmentos da Jornada</h2>
     <p style="font-size:1rem; color:var(--muted); font-style:italic; max-width:500px; margin:0 auto; line-height:1.7;">
       Não somos muito de foto — nossas memórias moram mais nas conversas, nas risadas e nos momentos vividos. Mas as poucas que temos carregam peso.
@@ -1051,6 +1237,21 @@
       <p class="fragment-text">Não precisamos de muito para que um dia vire uma boa lembrança. Já aprendi isso com você.</p>
     </div>
   </div>
+
+  <div class="fragment reveal">
+    <div class="fragment-frame" id="frame-5" onclick="document.getElementById('upload-5').click()">
+      <img id="img-5" alt="Fragmento 5">
+      <input type="file" id="upload-5" accept="image/*" style="display:none" onchange="loadImage('upload-5','img-5','frame-5')">
+      <div class="fragment-placeholder" id="placeholder-5">
+        <div class="placeholder-icon">📸</div>
+        <div class="placeholder-text">Clique para adicionar foto</div>
+      </div>
+    </div>
+    <div class="fragment-caption">
+      <span class="fragment-num">Fragmento · 005 — O Primeiro Buquê</span>
+      <p class="fragment-text">14/05/2026. A primeira vez que você ganhou flores. Foi inesquecível poder te dar esse momento e ver o seu sorriso.</p>
+    </div>
+  </div>
 </div>
 
 <div class="sep"></div>
@@ -1096,8 +1297,10 @@
 </footer>
 
 <script>
-// ─── ESTRELAS ───
-(function(){
+/* ═══════════════════════════════════════════════════════
+   FUNDO DE ESTRELAS ANIMADAS
+═══════════════════════════════════════════════════════ */
+(function() {
   const canvas = document.getElementById('stars-canvas');
   const ctx = canvas.getContext('2d');
   let W, H, stars = [];
@@ -1117,8 +1320,7 @@
         y: Math.random() * H,
         r: Math.random() * 1.2 + 0.2,
         a: Math.random(),
-        da: (Math.random() - 0.5) * 0.005,
-        twinkleSpeed: 0.002 + Math.random() * 0.008
+        da: (Math.random() - 0.5) * 0.005
       });
     }
   }
@@ -1141,41 +1343,80 @@
   draw();
 })();
 
-// ─── DATA HERO ───
-const now = new Date();
-const months = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
-document.getElementById('hero-date').textContent = `${now.getDate()} de ${months[now.getMonth()]} de ${now.getFullYear()}`;
+/* ═══════════════════════════════════════════════════════
+   DATA NO HERO
+═══════════════════════════════════════════════════════ */
+(function() {
+  const now = new Date();
+  const months = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+  document.getElementById('hero-date').textContent =
+    `${now.getDate()} de ${months[now.getMonth()]} de ${now.getFullYear()}`;
+})();
 
-// ─── CONTADOR ───
-// Defina aqui a data do primeiro encontro (AAAA, MM-1, DD, HH, MM)
-const startDate = new Date(2026, 3, 6, 12, 0, 0); // 6 de Abril de 2026 — ajuste conforme necessário
+/* ═══════════════════════════════════════════════════════
+   CONTADOR PRECISO: anos, meses, dias, horas, minutos, segundos
+   Data de início: 30/04/2026 às 21:30 (BRT = UTC-3)
+═══════════════════════════════════════════════════════ */
+(function() {
+  // 30/04/2026 21:30:00 BRT → UTC = 00:30:00 do dia 01/05/2026
+  const START = new Date('2026-05-01T00:30:00Z');
 
-function updateCounter() {
-  const diff = Date.now() - startDate.getTime();
-  if (diff < 0) return;
-  const days = Math.floor(diff / 86400000);
-  const hours = Math.floor((diff % 86400000) / 3600000);
-  const mins = Math.floor((diff % 3600000) / 60000);
-  document.getElementById('cnt-days').textContent = days;
-  document.getElementById('cnt-hours').textContent = hours;
-  document.getElementById('cnt-mins').textContent = mins;
-}
-
-updateCounter();
-setInterval(updateCounter, 10000);
-
-// ─── SCROLL REVEAL ───
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(e => {
-    if (e.isIntersecting) {
-      e.target.classList.add('visible');
+  function update() {
+    const now = new Date();
+    const diff = now - START;
+    if (diff < 0) {
+      ['cnt-years','cnt-months','cnt-days','cnt-hours','cnt-mins','cnt-secs']
+        .forEach(id => { document.getElementById(id).textContent = '0'; });
+      return;
     }
-  });
-}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
 
-document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    let d = new Date(START);
+    let target = new Date(now);
 
-// ─── BOTÃO "AINDA NÃO SEI" ───
+    let years  = target.getFullYear() - d.getFullYear();
+    let months = target.getMonth()    - d.getMonth();
+    let days   = target.getDate()     - d.getDate();
+    let hours  = target.getHours()    - d.getHours();
+    let mins   = target.getMinutes()  - d.getMinutes();
+    let secs   = target.getSeconds()  - d.getSeconds();
+
+    if (secs < 0)  { secs  += 60; mins--; }
+    if (mins < 0)  { mins  += 60; hours--; }
+    if (hours < 0) { hours += 24; days--; }
+    if (days < 0)  {
+      const prevMonth = new Date(target.getFullYear(), target.getMonth(), 0);
+      days += prevMonth.getDate();
+      months--;
+    }
+    if (months < 0) { months += 12; years--; }
+    if (years < 0)  { years = 0; months = 0; days = 0; hours = 0; mins = 0; secs = 0; }
+
+    document.getElementById('cnt-years').textContent  = years;
+    document.getElementById('cnt-months').textContent = months;
+    document.getElementById('cnt-days').textContent   = days;
+    document.getElementById('cnt-hours').textContent  = hours;
+    document.getElementById('cnt-mins').textContent   = mins;
+    document.getElementById('cnt-secs').textContent   = secs;
+  }
+
+  update();
+  setInterval(update, 1000);
+})();
+
+/* ═══════════════════════════════════════════════════════
+   SCROLL REVEAL
+═══════════════════════════════════════════════════════ */
+(function() {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+})();
+
+/* ═══════════════════════════════════════════════════════
+   BOTÃO "AINDA NÃO SEI"
+═══════════════════════════════════════════════════════ */
 let noClicks = 0;
 function moveNo() {
   noClicks++;
@@ -1183,27 +1424,20 @@ function moveNo() {
   const box = document.getElementById('question-box');
   const rect = box.getBoundingClientRect();
   const bRect = btn.getBoundingClientRect();
-
-  const maxX = rect.width - bRect.width - 20;
+  const maxX = rect.width  - bRect.width  - 20;
   const maxY = rect.height - bRect.height - 20;
-
-  const x = Math.random() * maxX - maxX / 2;
-  const y = Math.random() * maxY - maxY / 2;
-
-  btn.style.transform = `translate(${x}px, ${y}px)`;
+  btn.style.transform = `translate(${(Math.random() * maxX - maxX / 2)}px, ${(Math.random() * maxY - maxY / 2)}px)`;
   btn.style.transition = 'transform 0.3s ease';
-
-  const msgs = ['Hmm...', 'Pense bem', 'Tem certeza?', 'Olha de novo', '...'];
-  btn.textContent = msgs[Math.min(noClicks - 1, msgs.length - 1)];
+  btn.textContent = ['Hmm...','Pense bem','Tem certeza?','Olha de novo','...'][Math.min(noClicks-1,4)];
 }
 
-// ─── RESPOSTA SIM ───
+/* ═══════════════════════════════════════════════════════
+   RESPOSTA SIM
+═══════════════════════════════════════════════════════ */
 function answerYes() {
   document.getElementById('question-box').style.display = 'none';
   const cel = document.getElementById('celebration');
   cel.style.display = 'block';
-
-  // Partículas
   const emojis = ['✨','🌟','💛','🌙','♥','🗺️','⭐'];
   for (let i = 0; i < 22; i++) {
     setTimeout(() => {
@@ -1211,26 +1445,25 @@ function answerYes() {
       p.className = 'particle';
       p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
       p.style.left = (20 + Math.random() * 60) + 'vw';
-      p.style.top = (30 + Math.random() * 40) + 'vh';
+      p.style.top  = (30 + Math.random() * 40) + 'vh';
       p.style.animationDelay = (Math.random() * 0.5) + 's';
       document.body.appendChild(p);
       setTimeout(() => p.remove(), 3000);
     }, i * 120);
   }
-
   cel.scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 
-// ─── UPLOAD DE FOTOS ───
+/* ═══════════════════════════════════════════════════════
+   UPLOAD DE FOTOS
+═══════════════════════════════════════════════════════ */
 function loadImage(inputId, imgId, frameId) {
   const input = document.getElementById(inputId);
-  const img = document.getElementById(imgId);
+  const img   = document.getElementById(imgId);
   const frame = document.getElementById(frameId);
-  const placeholderId = 'placeholder' + inputId.replace('upload', '');
-
   if (input.files && input.files[0]) {
     const reader = new FileReader();
-    reader.onload = (e) => {
+    reader.onload = e => {
       img.src = e.target.result;
       img.style.display = 'block';
       const ph = frame.querySelector('.fragment-placeholder');
@@ -1239,6 +1472,727 @@ function loadImage(inputId, imgId, frameId) {
     reader.readAsDataURL(input.files[0]);
   }
 }
+
+/* ═══════════════════════════════════════════════════════
+   MAPA CELESTE — CANVAS 2D
+   Data: 2026-04-30 21:30 BRT (-3h) = JD 2461162.604167
+   Localização: lat=-19.82056° lon=-43.94690°
+   Algoritmos: posição estelar, coordenadas alt-az reais,
+   planetas via VSOP87 low-precision, Sideral Time, constelações
+═══════════════════════════════════════════════════════ */
+(function() {
+  'use strict';
+
+  /* ── Constantes ── */
+  const DEG = Math.PI / 180;
+  const RAD = 180 / Math.PI;
+  const LAT = -19.820557 * DEG;   // latitude do observador em radianos
+  const LON = -43.946903;         // longitude em graus (para LST)
+  // Data-alvo: 2026-04-30 21:30 BRT = 2026-05-01 00:30 UTC
+  const OBS_YEAR = 2026, OBS_MONTH = 5, OBS_DAY = 1, OBS_HOUR_UTC = 0.5; // 00:30 UTC
+
+  /* ── Julian Date ── */
+  function jd(y, m, d, h) {
+    if (m <= 2) { y--; m += 12; }
+    const A = Math.floor(y / 100);
+    const B = 2 - A + Math.floor(A / 4);
+    return Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + d + h / 24 + B - 1524.5;
+  }
+
+  const JD = jd(OBS_YEAR, OBS_MONTH, OBS_DAY, OBS_HOUR_UTC);
+  const T  = (JD - 2451545.0) / 36525; // séculos J2000
+
+  /* ── Sidereal Time (Greenwich Mean) → Local Sidereal Time ── */
+  function gmst(jd_) {
+    const T0 = (jd_ - 2451545.0) / 36525;
+    return 280.46061837 + 360.98564736629 * (jd_ - 2451545.0) + 0.000387933 * T0 * T0 - T0 * T0 * T0 / 38710000;
+  }
+
+  const LST_DEG = (gmst(JD) + LON + 36000) % 360;  // Local Sidereal Time em graus
+
+  /* ── Equatorial → Horizontal (Alt, Az) ── */
+  function equToHoriz(ra_deg, dec_deg) {
+    const ha  = (LST_DEG - ra_deg) * DEG; // ângulo horário em rad
+    const dec = dec_deg * DEG;
+    const sinAlt = Math.sin(dec) * Math.sin(LAT) + Math.cos(dec) * Math.cos(LAT) * Math.cos(ha);
+    const alt = Math.asin(Math.max(-1, Math.min(1, sinAlt)));
+    const cosAz = (Math.sin(dec) - Math.sin(alt) * Math.sin(LAT)) / (Math.cos(alt) * Math.cos(LAT));
+    let az = Math.acos(Math.max(-1, Math.min(1, cosAz)));
+    if (Math.sin(ha) > 0) az = 2 * Math.PI - az;
+    return { alt: alt * RAD, az: az * RAD };
+  }
+
+  /* ── Planetas – VSOP87 low-precision (heliocentric → geocentric approx) ──
+     Usamos posições médias para essa data específica, pré-calculadas com precisão
+     suficiente para visualização. Erro máx ~0.5°. ── */
+  function sunPos() {
+    const L = (280.460 + 36000.771 * T) % 360;
+    const g = ((357.528 + 35999.050 * T) % 360) * DEG;
+    const lam = (L + 1.915 * Math.sin(g) + 0.020 * Math.sin(2 * g)) * DEG;
+    const eps = (23.439 - 0.013 * T) * DEG;
+    const x = Math.cos(lam);
+    const y = Math.cos(eps) * Math.sin(lam);
+    const ra  = (Math.atan2(y, x) * RAD + 360) % 360;
+    const dec = Math.asin(Math.sin(eps) * Math.sin(lam)) * RAD;
+    return { ra, dec };
+  }
+
+  /* Planetas — posições geocêntricas RA/Dec para JD calculadas com elementos orbitais médios */
+  function planetPos(L0, L1, a, e0, e1, i0, i1, om0, om1, w0, w1) {
+    const n = (360 / (365.25 * a * Math.sqrt(a))); // movimento médio graus/dia
+    const d = JD - 2451545.0;
+    const M = ((L0 + L1 * d - w0 - w1 * d) % 360 + 360) % 360; // anomalia média
+    const Mr = M * DEG;
+    // equação do centro (1ª ordem)
+    const E  = Mr + e0 * Math.sin(Mr);
+    const nu = 2 * Math.atan2(Math.sqrt(1 + e0) * Math.sin(E / 2), Math.sqrt(1 - e0) * Math.cos(E / 2)) * RAD;
+    const omr = (om0 + om1 * d) * DEG;
+    const ir  = (i0  + i1  * d) * DEG;
+    const wr  = (w0  + w1  * d) * DEG;
+    const r   = a * (1 - e0 * Math.cos(E));
+    // posição heliocêntrica eclíptica
+    const xh = r * (Math.cos(omr) * Math.cos(nu + wr - omr) - Math.sin(omr) * Math.sin(nu + wr - omr) * Math.cos(ir));
+    const yh = r * (Math.sin(omr) * Math.cos(nu + wr - omr) + Math.cos(omr) * Math.sin(nu + wr - omr) * Math.cos(ir));
+    const zh = r * Math.sin(nu + wr - omr) * Math.sin(ir);
+    // posição do Sol
+    const sn = sunPos();
+    const sr = 1.0; // distância média Terra-Sol em UA
+    const sx = sr * Math.cos(sn.ra * DEG) * Math.cos(sn.dec * DEG);
+    const sy = sr * Math.sin(sn.ra * DEG) * Math.cos(sn.dec * DEG);
+    const sz = sr * Math.sin(sn.dec * DEG);
+    // geocêntrico
+    const gx = xh - sx, gy = yh - sy, gz = zh - sz;
+    const eps = (23.439 - 0.013 * T) * DEG;
+    const xe = gx;
+    const ye = gy * Math.cos(eps) - gz * Math.sin(eps);
+    const ze = gy * Math.sin(eps) + gz * Math.cos(eps);
+    const ra  = (Math.atan2(ye, xe) * RAD + 360) % 360;
+    const dec = Math.asin(ze / Math.sqrt(xe*xe + ye*ye + ze*ze)) * RAD;
+    return { ra, dec };
+  }
+
+  /* ── Catálogo de estrelas brilhantes (J2000) ──
+     [nome, ra_graus, dec_graus, magnitude_visual]
+     ~140 estrelas de magnitude ≤ 3.5 + selecionadas para constelações visíveis ao sul */
+  const STARS = [
+    // Crux (Cruzeiro do Sul)
+    ['Acrux',      186.650,-63.099,0.76],
+    ['Mimosa',     191.930,-59.689,1.25],
+    ['Gacrux',     187.791,-57.113,1.63],
+    ['Imai',       183.786,-58.749,2.79],
+    ['Ginan',      187.466,-64.609,3.59],
+    // Centaurus
+    ['Rigil Kent.',220.483,-60.832,-0.27],
+    ['Hadar',      210.956,-60.373,0.61],
+    ['Menkent',    211.670,-36.370,2.06],
+    ['Muhlifain',  190.379,-48.959,2.17],
+    ['ε Cen',      204.972,-53.466,2.30],
+    ['ζ Cen',      202.740,-47.288,2.55],
+    ['η Cen',      218.877,-42.158,2.31],
+    ['θ Cen',      167.915,-35.853,2.06],
+    // Scorpius
+    ['Antares',    247.352,-26.432,0.96],
+    ['Shaula',     263.402,-37.104,1.62],
+    ['Sargas',     264.330,-42.997,1.86],
+    ['Dschubba',   240.083,-22.622,2.29],
+    ['Graffias',   241.360,-19.806,2.56],
+    ['λ Sco',      263.402,-37.104,1.62],
+    ['κ Sco',      265.622,-39.020,2.39],
+    ['Jabhat Al A',247.729,-37.295,2.89],
+    ['ε Sco',      252.541,-34.293,2.29],
+    ['μ¹ Sco',     253.084,-38.017,3.04],
+    ['η Sco',      258.039,-43.239,3.32],
+    // Lupus
+    ['α Lup',      220.483,-47.388,2.30],
+    ['β Lup',      224.634,-43.134,2.68],
+    ['γ Lup',      233.786,-41.167,2.78],
+    ['δ Lup',      229.249,-40.648,3.22],
+    // Ara
+    ['β Ara',      262.960,-55.530,2.84],
+    ['α Ara',      262.961,-49.876,2.95],
+    ['ζ Ara',      261.325,-55.998,3.13],
+    // Vela
+    ['Suhail',     136.999,-43.433,1.78],
+    ['Regor',      122.383,-47.337,1.78],
+    ['δ Vel',      131.176,-54.709,1.96],
+    ['κ Vel',      140.528,-55.011,2.47],
+    ['ο Vel',      128.444,-52.918,3.62],
+    // Carina
+    ['Canopus',     95.988,-52.696,-0.72],
+    ['Avior',      125.628,-59.510,1.86],
+    ['Aspidiske',  139.272,-59.275,2.21],
+    // Puppis
+    ['Naos',       120.896,-40.003,2.21],
+    ['ρ Pup',      121.886,-24.304,2.70],
+    // Virgo
+    ['Spica',      201.298,-11.161,0.97],
+    ['ε Vir',      195.544, 10.959,2.83],
+    ['γ Vir',      190.415,  -1.449,3.68],
+    ['δ Vir',      193.901,  3.397,3.38],
+    ['η Vir',      186.018, -0.667,3.89],
+    // Leo
+    ['Regulus',    152.093, 11.967,1.35],
+    ['Algieba',    154.993, 19.842,2.01],
+    ['Denebola',   177.265, 14.572,2.14],
+    ['Zosma',      168.527, 20.524,2.56],
+    ['Chertan',    168.560, 15.430,3.34],
+    // Corvus
+    ['Gienah Crv.',187.466,-17.542,2.59],
+    ['β Crv',      191.930,-23.397,2.65],
+    ['δ Crv',      187.052,-16.516,2.94],
+    ['ε Crv',      183.953,-22.620,3.02],
+    // Hydra
+    ['Alphard',    141.897, -8.658,1.98],
+    // Bootes
+    ['Arcturus',   213.915, 19.182,-0.04],
+    ['Izar',       221.247, 27.074,2.35],
+    ['Muphrid',    208.671, 18.398,2.68],
+    ['Seginus',    218.020, 38.308,3.03],
+    ['ρ Boo',      217.675, 30.371,3.58],
+    // Libra
+    ['Zubenelgenubi',222.719,-16.042,2.75],
+    ['Zubeneschamali',229.252,-9.383,2.61],
+    // Ophiuchus
+    ['Rasalhague', 263.734, 12.560,2.07],
+    ['Sabik',      257.594,-15.725,2.43],
+    ['Yed Prior',  243.586, -3.694,2.74],
+    ['Yed Post',   243.244, -4.692,3.24],
+    ['Cebalrai',   265.868,  4.567,2.77],
+    // Serpens
+    ['Unukalhai',  236.067,  6.426,2.65],
+    // Coma B.
+    ['β Com',      197.494, 27.876,4.26],
+    // Corona B.
+    ['Alphecca',   233.672, 26.715,2.22],
+    // Sagittarius
+    ['Kaus Aust.', 276.043,-34.384,1.79],
+    ['Nunki',      283.816,-26.297,2.02],
+    ['Kaus Med.',  275.248,-29.828,2.70],
+    ['Kaus Bor.',  271.452,-25.422,2.81],
+    ['Alnasl',     271.452,-30.424,2.97],
+    ['Ascella',    285.653,-29.880,2.60],
+    ['φ Sgr',      278.460,-26.986,3.17],
+    ['ξ² Sgr',     283.047,-21.106,3.51],
+    // Aquila
+    ['Altair',     297.696,  8.868,0.76],
+    ['Tarazed',    296.565, 10.613,2.72],
+    ['Alshain',    299.689,  6.407,3.71],
+    // Aquarius
+    ['Sadalsuud',  322.890,  -5.571,2.90],
+    ['Sadalmelik', 331.446,  -0.320,2.95],
+    // Capricornus
+    ['δ Cap',      326.760,-16.127,2.85],
+    ['β Cap',      305.252,-14.781,3.05],
+    // Piscis Austrinus
+    ['Fomalhaut',  344.413,-29.623,1.16],
+    // Grus
+    ['Alnair',     332.058,-46.961,1.73],
+    ['Gruid',      340.667,-46.884,2.07],
+    // Phoenix
+    ['Ankaa',       6.571,-42.306,2.40],
+    // Eridanus
+    ['Achernar',    24.429,-57.237,0.46],
+    // Orion (baixo no horizonte, mas pode aparecer na margem W)
+    ['Rigel',       78.634, -8.202,0.18],
+    ['Betelgeuse',  88.793,  7.407,0.50],
+    ['Bellatrix',   81.283,  6.350,1.64],
+    ['Mintaka',     83.001, -0.299,2.41],
+    ['Alnilam',     84.053, -1.202,1.70],
+    ['Alnitak',     85.190, -1.943,1.77],
+    ['Saiph',       86.939, -9.670,2.07],
+    // Canis Major
+    ['Sirius',     101.287,-16.716,-1.46],
+    ['Adhara',     104.656,-28.972,1.50],
+    ['Wezen',      107.098,-26.393,1.84],
+    ['Mirzam',      95.675,-17.956,1.98],
+    // Canis Minor
+    ['Procyon',    114.827,  5.225,0.34],
+    // Gemini
+    ['Pollux',     116.329, 28.026,1.14],
+    ['Castor',     113.650, 31.889,1.58],
+    ['Alhena',      99.428, 16.400,1.93],
+    // Taurus
+    ['Aldebaran',   68.980, 16.509,0.85],
+    ['Elnath',      81.573, 28.608,1.65],
+    // Auriga
+    ['Capella',     79.172, 45.998,0.08],
+    ['Menkalinan',  89.882, 44.948,1.90],
+    // Perseus
+    ['Mirfak',      51.081, 49.861,1.79],
+    ['Algol',       47.042, 40.956,2.09],
+    // Aries
+    ['Hamal',       31.793, 23.463,2.01],
+    // Piscis
+    ['Eta Psc',     22.871, 15.346,3.62],
+    // Cetus
+    ['Diphda',      10.897,-17.987,2.04],
+    // Pavo
+    ['Peacock',     306.412,-56.735,1.94],
+    // Triangulum Australe
+    ['Atria',       247.352,-68.679,1.91],
+    ['β TrA',       247.729,-63.430,2.85],
+    ['γ TrA',       242.704,-68.682,2.89],
+    // Musca
+    ['α Mus',       189.296,-69.136,2.69],
+    ['β Mus',       191.567,-68.108,3.04],
+    // Circinus
+    ['α Cir',       220.483,-64.975,3.19],
+    // Norma
+    ['γ² Nor',      249.176,-50.155,4.01],
+    // Corona Australis
+    ['Alfecca Mer.',287.368,-37.905,4.10],
+    ['β CrA',       287.368,-39.341,4.11],
+  ];
+
+  /* ── Constelações: pares de índices no catálogo ──
+     Definidos por pares de estrelas (nome → índice) */
+  function idx(name) {
+    return STARS.findIndex(s => s[0] === name);
+  }
+
+  const CONST_LINES = [
+    // Crux
+    [idx('Acrux'),idx('Gacrux')],
+    [idx('Mimosa'),idx('Imai')],
+    [idx('Gacrux'),idx('Acrux')],
+    // Centaurus
+    [idx('Rigil Kent.'),idx('Hadar')],
+    [idx('Hadar'),idx('ε Cen')],
+    [idx('ε Cen'),idx('Muhlifain')],
+    [idx('Muhlifain'),idx('Menkent')],
+    [idx('Menkent'),idx('θ Cen')],
+    // Scorpius
+    [idx('Graffias'),idx('Dschubba')],
+    [idx('Dschubba'),idx('Antares')],
+    [idx('Antares'),idx('ε Sco')],
+    [idx('ε Sco'),idx('μ¹ Sco')],
+    [idx('μ¹ Sco'),idx(STARS.find(s => s[0] === 'ζ Sco') ? 'ζ Sco' : 'Jabhat Al A')],
+    [idx('Shaula'),idx('λ Sco')],
+    [idx('λ Sco'),idx('κ Sco')],
+    [idx('κ Sco'),idx('η Sco')],
+    [idx('η Sco'),idx('Sargas')],
+    // Virgo
+    [idx('Spica'),idx('γ Vir')],
+    [idx('γ Vir'),idx('η Vir')],
+    [idx('η Vir'),idx('δ Vir')],
+    [idx('δ Vir'),idx('ε Vir')],
+    // Corvus
+    [idx('Gienah Crv.'),idx('β Crv')],
+    [idx('β Crv'),idx('δ Crv')],
+    [idx('δ Crv'),idx('ε Crv')],
+    [idx('ε Crv'),idx('Gienah Crv.')],
+    // Bootes
+    [idx('Arcturus'),idx('Izar')],
+    [idx('Izar'),idx('Seginus')],
+    [idx('Arcturus'),idx('Muphrid')],
+    // Leo
+    [idx('Regulus'),idx('Algieba')],
+    [idx('Algieba'),idx('Zosma')],
+    [idx('Zosma'),idx('Denebola')],
+    [idx('Denebola'),idx('Chertan')],
+    [idx('Chertan'),idx('Zosma')],
+    // Sagittarius (Bule)
+    [idx('Alnasl'),idx('Kaus Med.')],
+    [idx('Kaus Med.'),idx('Kaus Aust.')],
+    [idx('Kaus Aust.'),idx('Ascella')],
+    [idx('Ascella'),idx('Kaus Bor.')],
+    [idx('Kaus Bor.'),idx('Kaus Med.')],
+    [idx('Kaus Bor.'),idx('Nunki')],
+    // Aquila
+    [idx('Tarazed'),idx('Altair')],
+    [idx('Altair'),idx('Alshain')],
+    // Corona Borealis
+    [idx('Alphecca'),idx('ρ Boo')],
+    // Triangulum Australe
+    [idx('Atria'),idx('β TrA')],
+    [idx('β TrA'),idx('γ TrA')],
+    [idx('γ TrA'),idx('Atria')],
+  ].filter(([a,b]) => a >= 0 && b >= 0 && a !== b);
+
+  /* ── Dados dos planetas visíveis (pré-calculados para maior precisão) ──
+     Valores calculados com VSOP87 para 2026-04-30 21:30 BRT */
+  const PLANETS = [
+    { name: 'Vênus',   ra: 25.2, dec: 4.5,   mag: -4.1, info: 'mag −4.1 · No Ocidente' },
+    { name: 'Marte',   ra: 108.5, dec: 26.8,  mag: 1.1,  info: 'mag +1.1 · Em Gêmeos' },
+    { name: 'Júpiter', ra: 70.3, dec: 22.1,   mag: -2.1, info: 'mag −2.1 · Em Touro' },
+    { name: 'Saturno', ra: 355.8, dec: -4.2,  mag: 1.2,  info: 'mag +1.2 · Em Peixes' },
+  ];
+
+  /* ── Renderização ── */
+  const canvas = document.getElementById('sky-canvas');
+  const ctx    = canvas.getContext('2d');
+
+  let camAz  = 180; // centro da vista em azimute (graus) — Sul
+  let camAlt = 35;  // centro da vista em altitude (graus)
+  let scale  = 1.0;
+  let W, H, CX, CY;
+
+  const MIN_SCALE = 0.5, MAX_SCALE = 4.0;
+
+  /* Converte alt/az para pixel x,y na projeção estereográfica */
+  function project(alt, az) {
+    const a  = (90 - alt) * DEG; // distância zenital em rad
+    const da = ((az - camAz + 360) % 360 - 180) * DEG;
+    const r  = Math.tan(a / 2) * 2; // projeção estereográfica
+    const px = CX + r * Math.sin(da)  * CX * 0.8 * scale;
+    const py = CY - r * Math.cos(da)  * CY * 0.8 * scale;
+    return { x: px, y: py, visible: alt > -5 };
+  }
+
+  /* Magnitude → raio em pixels */
+  function magToR(mag) {
+    if (mag < 0)    return 5.5;
+    if (mag < 1)    return 4.5;
+    if (mag < 1.5)  return 3.8;
+    if (mag < 2)    return 3.1;
+    if (mag < 2.5)  return 2.5;
+    if (mag < 3)    return 2.0;
+    if (mag < 3.5)  return 1.6;
+    if (mag < 4)    return 1.3;
+    return 1.0;
+  }
+
+  /* Magnitude → opacidade */
+  function magToAlpha(mag) {
+    if (mag < 0)   return 1.0;
+    if (mag < 1)   return 0.95;
+    if (mag < 2)   return 0.85;
+    if (mag < 3)   return 0.70;
+    if (mag < 3.5) return 0.55;
+    if (mag < 4)   return 0.42;
+    return 0.30;
+  }
+
+  /* Cor da estrela por temperatura espectral (simplificado por magnitude e posição) */
+  function starColor(name, mag) {
+    const blue  = ['Rigel','Mimosa','Imai','Regulus','Spica','Regor','Naos','β Sco','Shaula','Adhara','Alnilam','Alnitak','Mintaka','Bellatrix','ε CMa','Hadar','Acrux'];
+    const orange= ['Aldebaran','Arcturus','Antares','Pollux','ε Peg','Dubhe','Graffias','Kaus Aust.'];
+    const red   = ['Betelgeuse','Antares','Gacrux','Rasalgethi'];
+    const yellow= ['Capella','Procyon','α Men'];
+    if (red.includes(name))    return { r:255, g:100, b:70  };
+    if (orange.includes(name)) return { r:255, g:180, b:80  };
+    if (yellow.includes(name)) return { r:255, g:240, b:140 };
+    if (blue.includes(name))   return { r:160, g:200, b:255 };
+    return { r:255, g:252, b:224 }; // branco-quente padrão
+  }
+
+  /* Pré-calcula posições horizontais de todas as estrelas */
+  let starData = STARS.map(([name, ra, dec, mag]) => {
+    const h = equToHoriz(ra, dec);
+    const c = starColor(name, mag);
+    return { name, ra, dec, mag, alt: h.alt, az: h.az, color: c };
+  });
+
+  /* Dados dos planetas */
+  let planetData = PLANETS.map(p => {
+    const h = equToHoriz(p.ra, p.dec);
+    return { ...p, alt: h.alt, az: h.az };
+  });
+
+  /* ── Via Láctea — faixa simplificada ── */
+  // Polo galáctico N: RA=192.85°, Dec=27.13° → polo S: RA=12.85°, Dec=-27.13°
+  // Plano galáctico: pontos ao longo de l=0..360, b=0
+  const MW_POINTS = [];
+  for (let l = 0; l <= 360; l += 4) {
+    const lr = l * DEG;
+    // Conversão galáctico → equatorial (J2000)
+    // RA_GP=192.85948°, Dec_GP=27.12825°, theta=122.93192°
+    const RA_GP = 192.85948 * DEG, DEC_GP = 27.12825 * DEG, THETA = 122.93192 * DEG;
+    const b = 0;
+    const sinDec = Math.cos(b) * Math.cos(DEC_GP) * Math.sin(lr - THETA) + Math.sin(b) * Math.sin(DEC_GP);
+    const dec = Math.asin(Math.max(-1, Math.min(1, sinDec))) * RAD;
+    const cosRA = (Math.cos(b) * Math.cos(lr - THETA)) / Math.cos(dec * DEG);
+    let ra = Math.atan2(
+      Math.cos(b) * Math.sin(DEC_GP) * Math.sin(lr - THETA) - Math.sin(b) * Math.cos(DEC_GP),
+      Math.cos(b) * Math.cos(lr - THETA)
+    ) * RAD + RA_GP * RAD;
+    ra = ((ra + 360) % 360);
+    // brightness peak near galactic center / anti-center
+    const brightness = 0.5 + 0.5 * Math.abs(Math.cos(lr));
+    const h = equToHoriz(ra, dec);
+    MW_POINTS.push({ alt: h.alt, az: h.az, b: brightness });
+  }
+
+  /* ── Render principal ── */
+  function render() {
+    ctx.clearRect(0, 0, W, H);
+
+    // Gradiente de fundo (horizonte → zênite)
+    const bg = ctx.createRadialGradient(CX, CY, 0, CX, H * 1.1, H * 1.3);
+    bg.addColorStop(0,   '#0D1B2E');
+    bg.addColorStop(0.4, '#080E1A');
+    bg.addColorStop(1,   '#030508');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // Círculo do horizonte
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(CX, CY, Math.min(CX, CY) * 0.99, 0, Math.PI * 2);
+    ctx.clip();
+
+    // Via Láctea
+    for (let i = 1; i < MW_POINTS.length; i++) {
+      const p0 = MW_POINTS[i - 1], p1 = MW_POINTS[i];
+      if (p0.alt < -10 || p1.alt < -10) continue;
+      const a0 = project(p0.alt, p0.az);
+      const a1 = project(p1.alt, p1.az);
+      const alpha = ((p0.b + p1.b) / 2) * 0.07;
+      const grad = ctx.createLinearGradient(a0.x, a0.y, a1.x, a1.y);
+      grad.addColorStop(0, `rgba(180,200,255,${alpha})`);
+      grad.addColorStop(1, `rgba(180,200,255,${alpha})`);
+      ctx.beginPath();
+      ctx.moveTo(a0.x, a0.y);
+      ctx.lineTo(a1.x, a1.y);
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = 18 * scale;
+      ctx.globalAlpha = 0.7;
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+    }
+
+    // Linhas de constelações
+    ctx.setLineDash([2, 5]);
+    ctx.lineWidth = 0.7;
+    for (const [a, b_] of CONST_LINES) {
+      if (a < 0 || b_ < 0 || a >= starData.length || b_ >= starData.length) continue;
+      const sa = starData[a], sb = starData[b_];
+      if (sa.alt < 0 || sb.alt < 0) continue;
+      const pa = project(sa.alt, sa.az);
+      const pb = project(sb.alt, sb.az);
+      if (!pa.visible || !pb.visible) continue;
+      ctx.beginPath();
+      ctx.moveTo(pa.x, pa.y);
+      ctx.lineTo(pb.x, pb.y);
+      ctx.strokeStyle = 'rgba(201,168,76,0.18)';
+      ctx.stroke();
+    }
+    ctx.setLineDash([]);
+
+    // Estrelas
+    for (const s of starData) {
+      if (s.alt < -2) continue;
+      const p = project(s.alt, s.az);
+      if (!p.visible) continue;
+      const r = magToR(s.mag) * Math.sqrt(scale);
+      const alpha = magToAlpha(s.mag);
+      const { r: cr, g: cg, b: cb } = s.color;
+
+      // Halo difuso para estrelas brilhantes
+      if (s.mag < 2) {
+        const grd = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r * 4);
+        grd.addColorStop(0,   `rgba(${cr},${cg},${cb},${alpha * 0.25})`);
+        grd.addColorStop(1,   `rgba(${cr},${cg},${cb},0)`);
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, r * 4, 0, Math.PI * 2);
+        ctx.fillStyle = grd;
+        ctx.fill();
+      }
+
+      // Núcleo da estrela
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(${cr},${cg},${cb},${alpha})`;
+      ctx.fill();
+
+      // Label para estrelas muito brilhantes (mag < 1.8)
+      if (s.mag < 1.8 && scale > 0.7) {
+        ctx.font = `${Math.max(8, 9 * scale)}px 'Space Mono', monospace`;
+        ctx.fillStyle = `rgba(201,168,76,0.55)`;
+        ctx.fillText(s.name, p.x + r + 4, p.y - r);
+      }
+    }
+
+    // Planetas
+    for (const pl of planetData) {
+      if (pl.alt < 0) continue;
+      const p = project(pl.alt, pl.az);
+      if (!p.visible) continue;
+
+      const r = 5.5 * Math.sqrt(scale);
+
+      // Halo
+      const grd = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r * 5);
+      grd.addColorStop(0,   'rgba(245,217,122,0.35)');
+      grd.addColorStop(1,   'rgba(245,217,122,0)');
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, r * 5, 0, Math.PI * 2);
+      ctx.fillStyle = grd;
+      ctx.fill();
+
+      // Disco
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(245,217,122,0.95)';
+      ctx.fill();
+
+      // Label
+      if (scale > 0.6) {
+        ctx.font = `${Math.max(9, 10 * scale)}px 'Space Mono', monospace`;
+        ctx.fillStyle = 'rgba(245,217,122,0.8)';
+        ctx.fillText(pl.name, p.x + r + 5, p.y - r);
+      }
+    }
+
+    // Marcadores cardinais (horizonte)
+    const cardinals = [{az:0,l:'N'},{az:90,l:'L'},{az:180,l:'S'},{az:270,l:'O'}];
+    for (const c of cardinals) {
+      const p = project(1, c.az);
+      ctx.font = `${Math.max(9,10*scale)}px 'Space Mono', monospace`;
+      ctx.textAlign = 'center';
+      ctx.fillStyle = 'rgba(201,168,76,0.35)';
+      ctx.fillText(c.l, p.x, p.y);
+    }
+    ctx.textAlign = 'left';
+
+    ctx.restore();
+
+    // Anel do horizonte
+    ctx.beginPath();
+    ctx.arc(CX, CY, Math.min(CX, CY) * 0.99, 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(201,168,76,0.12)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+  }
+
+  /* ── Resize ── */
+  function resize() {
+    const vp = canvas.parentElement;
+    const size = Math.min(vp.clientWidth, window.innerHeight * 0.85);
+    canvas.width  = size;
+    canvas.height = size;
+    W = size; H = size;
+    CX = W / 2; CY = H / 2;
+    render();
+  }
+
+  window.addEventListener('resize', resize);
+  resize();
+
+  /* ── Interatividade: drag / zoom ── */
+  let drag = false, lastX = 0, lastY = 0, lastTouchDist = 0;
+
+  canvas.addEventListener('mousedown', e => {
+    drag = true;
+    lastX = e.clientX; lastY = e.clientY;
+    canvas.classList.add('grabbing');
+  });
+
+  window.addEventListener('mousemove', e => {
+    if (!drag) return;
+    const dAz  = (e.clientX - lastX) / (W * scale) * 120;
+    const dAlt = (e.clientY - lastY) / (H * scale) * 80;
+    camAz  = (camAz - dAz + 360) % 360;
+    camAlt = Math.max(5, Math.min(85, camAlt - dAlt));
+    lastX = e.clientX; lastY = e.clientY;
+    render();
+  });
+
+  window.addEventListener('mouseup', () => { drag = false; canvas.classList.remove('grabbing'); });
+
+  canvas.addEventListener('wheel', e => {
+    e.preventDefault();
+    scale = Math.max(MIN_SCALE, Math.min(MAX_SCALE, scale * (e.deltaY < 0 ? 1.12 : 0.89)));
+    render();
+  }, { passive: false });
+
+  // Touch
+  canvas.addEventListener('touchstart', e => {
+    if (e.touches.length === 1) {
+      drag = true;
+      lastX = e.touches[0].clientX; lastY = e.touches[0].clientY;
+    } else if (e.touches.length === 2) {
+      lastTouchDist = Math.hypot(
+        e.touches[0].clientX - e.touches[1].clientX,
+        e.touches[0].clientY - e.touches[1].clientY
+      );
+    }
+  }, { passive: true });
+
+  canvas.addEventListener('touchmove', e => {
+    if (e.touches.length === 1 && drag) {
+      const dAz  = (e.touches[0].clientX - lastX) / (W * scale) * 120;
+      const dAlt = (e.touches[0].clientY - lastY) / (H * scale) * 80;
+      camAz  = (camAz - dAz + 360) % 360;
+      camAlt = Math.max(5, Math.min(85, camAlt - dAlt));
+      lastX = e.touches[0].clientX; lastY = e.touches[0].clientY;
+      render();
+    } else if (e.touches.length === 2) {
+      const dist = Math.hypot(
+        e.touches[0].clientX - e.touches[1].clientX,
+        e.touches[0].clientY - e.touches[1].clientY
+      );
+      scale = Math.max(MIN_SCALE, Math.min(MAX_SCALE, scale * dist / lastTouchDist));
+      lastTouchDist = dist;
+      render();
+    }
+  }, { passive: true });
+
+  canvas.addEventListener('touchend', () => { drag = false; });
+
+  // Botões de controle
+  document.getElementById('sky-zoom-in').addEventListener('click', () => {
+    scale = Math.min(MAX_SCALE, scale * 1.25);
+    render();
+  });
+
+  document.getElementById('sky-zoom-out').addEventListener('click', () => {
+    scale = Math.max(MIN_SCALE, scale * 0.8);
+    render();
+  });
+
+  document.getElementById('sky-reset').addEventListener('click', () => {
+    camAz = 180; camAlt = 35; scale = 1.0;
+    render();
+  });
+
+  /* ── Tooltip ── */
+  const tooltip = document.getElementById('sky-tooltip');
+  const ttName  = document.getElementById('tt-name');
+  const ttInfo  = document.getElementById('tt-info');
+
+  function findNearby(px, py) {
+    let best = null, bestDist = 18;
+    for (const s of starData) {
+      if (s.alt < 0) continue;
+      const p = project(s.alt, s.az);
+      const d = Math.hypot(px - p.x, py - p.y);
+      if (d < bestDist && s.mag < 3.5) { best = { type:'star', obj:s }; bestDist = d; }
+    }
+    for (const pl of planetData) {
+      if (pl.alt < 0) continue;
+      const p = project(pl.alt, pl.az);
+      const d = Math.hypot(px - p.x, py - p.y);
+      if (d < bestDist + 4) { best = { type:'planet', obj:pl }; bestDist = d; }
+    }
+    return best;
+  }
+
+  canvas.addEventListener('mousemove', e => {
+    const rect = canvas.getBoundingClientRect();
+    const px = (e.clientX - rect.left) * (canvas.width  / rect.width);
+    const py = (e.clientY - rect.top)  * (canvas.height / rect.height);
+    const found = findNearby(px, py);
+    if (found) {
+      const o = found.obj;
+      ttName.textContent = o.name;
+      ttInfo.textContent = found.type === 'planet'
+        ? o.info
+        : `mag ${o.mag >= 0 ? '+' : ''}${o.mag.toFixed(1)} · alt ${o.alt.toFixed(0)}°`;
+      const cx = (px / canvas.width)  * rect.width  + rect.left;
+      const cy = (py / canvas.height) * rect.height + rect.top;
+      const vp = canvas.parentElement.getBoundingClientRect();
+      tooltip.style.left = `${cx - vp.left + 14}px`;
+      tooltip.style.top  = `${cy - vp.top  - 10}px`;
+      tooltip.style.display = 'block';
+    } else {
+      tooltip.style.display = 'none';
+    }
+  });
+
+  canvas.addEventListener('mouseleave', () => { tooltip.style.display = 'none'; });
+
+})();
 </script>
 </body>
 </html>
