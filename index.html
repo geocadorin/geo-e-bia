@@ -952,7 +952,7 @@
   <span class="chapter-tag">Capítulo 01 · Prólogo</span>
   <h1 class="hero-title">O Prólogo da Nossa Aventura</h1>
   <div class="hero-divider"></div>
-  <p class="hero-subtitle">Dois meses. Alguns encontros. Várias conversas. E uma certeza crescendo devagar — do jeito que as melhores histórias começam.</p>
+  <p class="hero-subtitle">Um mês e alguns dias. Algumas saídas, muitas conversas, algumas piadas internas e memórias que já guardo com carinho. Tempo suficiente para perceber que estar ao seu lado é uma das partes favoritas dos meus dias.</p>
   <span class="hero-date" id="hero-date">Loading...</span>
   <div class="scroll-hint">
     <span>Continuar lendo</span>
@@ -2232,25 +2232,35 @@ function loadImage(inputId, imgId, frameId) {
     }
   };
 
+  const events = [
+    'click', 'touchstart', 'touchend', 'touchmove', 'scroll', 
+    'mousemove', 'keydown', 'mousedown', 'pointerdown', 'pointerup'
+  ];
+
   const tryPlay = () => {
-    if (!userInteracted && bgMusic.paused) {
-      bgMusic.play().then(updateIcon).catch(() => {
+    if (userInteracted || !bgMusic.paused) return;
+    const playPromise = bgMusic.play();
+    if (playPromise !== undefined) {
+      playPromise.then(() => {
+        updateIcon();
+        events.forEach(e => document.removeEventListener(e, tryPlay));
+        clearInterval(playInterval);
+      }).catch(() => {
         // Ignora erro se o navegador bloquear autoplay
       });
     }
-    document.removeEventListener('click', tryPlay);
-    document.removeEventListener('touchstart', tryPlay);
-    document.removeEventListener('scroll', tryPlay);
   };
 
-  // Tenta tocar na primeira interação do usuário na página
-  document.addEventListener('click', tryPlay, { once: true });
-  document.addEventListener('touchstart', tryPlay, { once: true });
-  document.addEventListener('scroll', tryPlay, { once: true });
+  // Tenta tocar em qualquer interação possível
+  events.forEach(e => document.addEventListener(e, tryPlay));
 
-  // Tenta tocar assim que carrega (a maioria dos navegadores bloqueia até ter interação)
+  // Tenta forçar o play continuamente até conseguir (para navegadores que permitirem)
+  const playInterval = setInterval(tryPlay, 1000);
+
+  // Tenta tocar assim que carrega
   window.addEventListener('load', () => {
-    bgMusic.play().then(updateIcon).catch(updateIcon);
+    tryPlay();
+    updateIcon();
   });
 
   // Controle manual
